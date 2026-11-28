@@ -6,7 +6,7 @@ Rodinná aplikácia na kontrolu rozpočtu pre dvoch (J a I). Beží v prehliada�
 
 - **Bez hesiel.** Domácnosť má tajný kód (32 znakov). Zariadenie, ktoré ho pozná, vidí a upravuje rozpočet. Kód je ako heslo, nezdieľajte ho. Pri úniku vytvorte novú domácnosť.
 - **Prvé zariadenie** vytvorí domácnosť a dostane kód (karta Plán, Zdieľanie a zariadenie).
-- **Jednorazový kód:** na pripojenom zariadení (Plán → Zariadenie) sa dá vygenerovať 8-znakový kód (platí 10 minút, použiť sa dá raz). Nové zariadenie ho zadá na úvodnej obrazovke a tajný kód domácnosti nemusí nikto prepisovať ani posielať.
+- **Jednorazový kód:** na pripojenom zariadení (Plán → Zariadenie) sa dá vygenerovať 4-miestny kód (platí 10 minút, použiť sa dá raz, zlé pokusy sú prísne obmedzené). Nové zariadenie ho zadá na úvodnej obrazovke a tajný kód domácnosti nemusí nikto prepisovať ani posielať.
 - **Ďalšie zariadenia** otvoria odkaz `https://ucto.vrkociaren.sk/#k=KÓD` alebo kód zadajú. Kód sa uloží v prehliadači (pre každú doménu zvlášť).
 - Každý zápis ide hneď do databázy. Ostatné zariadenia si zmeny načítajú do 15 sekúnd, pri otvorení aplikácie a po obnovení pripojenia.
 

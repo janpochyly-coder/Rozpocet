@@ -682,7 +682,7 @@ function pairCard(){
   const left=pairLeft();
   if(S.pair&&left<=0)S.pair=null;
   return '<section class="card dev"><h3>Jednorazový kód pre nové zariadenie</h3><p class="small" style="margin:0 0 10px">Na novom zariadení zvoľte „Pripojiť jednorazovým kódom“ a zadajte kód z tejto obrazovky. Kód platí 10 minút a dá sa použiť len raz, preto netreba nikam posielať tajný kód domácnosti.</p>'+
-   (S.pair?'<div class="code" id="pair-code" style="letter-spacing:.18em">'+esc(S.pair.code)+'</div><p class="small" style="margin:6px 0 0">Platí ešte <b id="pair-left" class="num">'+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+'</b></p>':'')+
+   (S.pair?'<div class="code" id="pair-code" style="letter-spacing:.3em;font-size:34px">'+esc(S.pair.code)+'</div><p class="small" style="margin:6px 0 0">Platí ešte <b id="pair-left" class="num">'+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+'</b></p>':'')+
    '<div class="btns" style="margin-top:12px"><button class="btn'+(S.pair?' ghost':'')+'" data-act="pairMk">'+(S.pair?'Vygenerovať nový kód':'Vygenerovať kód')+'</button></div></section>';
 }
 setInterval(()=>{
@@ -1334,7 +1334,7 @@ function gateView(msg){
   showGate('<div><h1>Rodinný rozpočet</h1><p class="small" style="margin:8px 0 0">Bez hesiel. Zariadenia sa spájajú tajným kódom domácnosti.</p></div>'+
    '<section class="card"><div class="sec-t" style="margin-bottom:8px">Na tomto zariadení som</div><div class="whoseg" id="g-who"></div></section>'+
    '<section class="card"><h3 style="margin:0 0 10px;font-size:16px">Pripojiť sa kódom</h3><label class="fld" for="g-code">Kód domácnosti<input id="g-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn" id="g-join" style="width:100%;margin-top:14px">Pripojiť</button></section>'+
-   '<section class="card"><h3 style="margin:0 0 6px;font-size:16px">Pripojiť jednorazovým kódom</h3><p class="small" style="margin:0 0 10px">Na už pripojenom zariadení otvorte Plán → Zariadenie a vygenerujte jednorazový kód. Platí 10 minút.</p><label class="fld" for="g-pair">Jednorazový kód<input id="g-pair" type="text" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="ABCD-2345" style="letter-spacing:.12em;text-transform:uppercase"></label><button class="btn" id="g-pairgo" style="width:100%;margin-top:10px">Pripojiť</button></section>'+
+   '<section class="card"><h3 style="margin:0 0 6px;font-size:16px">Pripojiť jednorazovým kódom</h3><p class="small" style="margin:0 0 10px">Na už pripojenom zariadení otvorte Plán → Zariadenie a vygenerujte jednorazový kód. Platí 10 minút.</p><label class="fld" for="g-pair">Jednorazový kód<input id="g-pair" type="text" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]*" spellcheck="false" maxlength="4" placeholder="0000" style="letter-spacing:.3em;font-size:20px"></label><button class="btn" id="g-pairgo" style="width:100%;margin-top:10px">Pripojiť</button></section>'+
    '<section class="card"><h3 style="margin:0 0 6px;font-size:16px">Pripojiť QR kódom</h3><p class="small" style="margin:0 0 12px">Na počítači otvorte Plán → Zariadenie, kde je QR kód, a naskenujte ho kamerou tohto zariadenia.</p><button class="btn ghost" id="g-scan" style="width:100%">Naskenovať QR kód</button></section>'+
    '<section class="card"><h3 style="margin:0 0 6px;font-size:16px">Začať odznova</h3><p class="small" style="margin:0 0 12px">Vytvorí novú domácnosť s vlastným kódom. Na prvé zariadenie.</p><button class="btn ghost" id="g-new" style="width:100%">Vytvoriť novú domácnosť</button></section>'+
    '<div id="g-msg" class="msg bad" role="status">'+esc(msg||'')+'</div>');
@@ -1348,8 +1348,8 @@ function gateView(msg){
     store.set('rr_code',code);boot();
   };
   $('g-pairgo').onclick=async()=>{
-    const pr=$('g-pair').value.replace(/[^A-Za-z0-9]/g,'');
-    if(pr.length!==8){gateView('Jednorazový kód má 8 znakov (napr. ABCD-2345).');return;}
+    const pr=$('g-pair').value.replace(/\D/g,'');
+    if(pr.length!==4){gateView('Jednorazový kód má 4 číslice.');return;}
     $('g-pairgo').disabled=true;
     try{
       const code=await rpc('redeem_pair_code',{p_pair:pr});
