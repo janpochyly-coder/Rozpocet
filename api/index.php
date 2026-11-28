@@ -90,6 +90,30 @@ $FN['create_household'] = function (array $a) {
     return $code;
 };
 
+// Jednorazový kód na pripojenie nového zariadenia. Vygeneruje ho už pripojené zariadenie
+// (platí 10 minút, použiť sa dá raz); nové zariadenie ho zadá na úvodnej obrazovke.
+const PAIR_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+function pair_norm($v): string { return preg_replace('/[^A-Z0-9]/', '', strtoupper((string)$v)) ?? ''; }
+$FN['create_pair_code'] = function (array $a) {
+    $hid = need_hh($a['p_code'] ?? '');
+    throttle('pairmk', 20, 3600);
+    note_attempt('pairmk');
+    q('DELETE FROM pair_codes WHERE expires_at < ?', [time()]);
+    q('DELETE FROM pair_codes WHERE household_id = ?', [$hid]); // platí vždy len posledný kód
+    $raw = '';
+    for ($i = 0; $i < 8; $i++) { $raw .= PAIR_ALPHABET[random_int(0, strlen(PAIR_ALPHABET) - 1)]; }
+    q('INSERT INTO pair_codes (code_hash, household_id, expires_at) VALUES (?,?,?)', [hash('sha256', $raw), $hid, time() + 600]);
+    return ['pair' => substr($raw, 0, 4) . '-' . substr($raw, 4), 'ttl' => 600];
+};
+$FN['redeem_pair_code'] = function (array $a) {
+    throttle('pairbad', 8, 900);
+    $raw = pair_norm($a['p_pair'] ?? '');
+    $row = strlen($raw) === 8 ? one('SELECT household_id, expires_at FROM pair_codes WHERE code_hash = ?', [hash('sha256', $raw)]) : null;
+    if (!$row || (int)$row['expires_at'] < time()) { note_attempt('pairbad'); fail(400, 'invalid pair code'); }
+    q('DELETE FROM pair_codes WHERE code_hash = ?', [hash('sha256', $raw)]); // jednorazový
+    return scalar('SELECT access_code FROM households WHERE id = ?', [$row['household_id']]);
+};
+
 $FN['get_state'] = function (array $a) {
     $hid = need_hh($a['p_code'] ?? '');
     $months = array_map(fn($m) => ['id' => $m['id'], 'y' => (int)$m['y'], 'mo' => (int)$m['mo'], 'status' => $m['status'], 'seq' => (int)$m['seq'], 'inc_j' => f($m['inc_j']), 'inc_i' => f($m['inc_i'])],

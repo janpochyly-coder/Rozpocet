@@ -677,6 +677,20 @@ function qrSvg(text){
   try{const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:16,scalable:true});}
   catch(e){console.error(e);return '';}
 }
+function pairLeft(){return S.pair?Math.max(0,Math.round((S.pair.exp-Date.now())/1000)):0;}
+function pairCard(){
+  const left=pairLeft();
+  if(S.pair&&left<=0)S.pair=null;
+  return '<section class="card dev"><h3>Jednorazový kód pre nové zariadenie</h3><p class="small" style="margin:0 0 10px">Na novom zariadení zvoľte „Pripojiť jednorazovým kódom“ a zadajte kód z tejto obrazovky. Kód platí 10 minút a dá sa použiť len raz, preto netreba nikam posielať tajný kód domácnosti.</p>'+
+   (S.pair?'<div class="code" id="pair-code" style="letter-spacing:.18em">'+esc(S.pair.code)+'</div><p class="small" style="margin:6px 0 0">Platí ešte <b id="pair-left" class="num">'+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+'</b></p>':'')+
+   '<div class="btns" style="margin-top:12px"><button class="btn'+(S.pair?' ghost':'')+'" data-act="pairMk">'+(S.pair?'Vygenerovať nový kód':'Vygenerovať kód')+'</button></div></section>';
+}
+setInterval(()=>{
+  const el=document.getElementById('pair-left');if(!el)return;
+  const l=pairLeft();
+  if(l<=0){S.pair=null;render(true);return;}
+  el.textContent=Math.floor(l/60)+':'+String(l%60).padStart(2,'0');
+},1000);
 function householdBlock(){
   const link=location.origin+location.pathname+'#k='+(S.code||'');
   return '<section class="card dev"><h3>Toto zariadenie</h3><div class="row-between"><span>Na tomto zariadení som</span><div class="whoseg" style="min-width:150px">'+['J','I'].map(w=>'<button type="button" data-act="meSet" data-w="'+w+'" aria-pressed="'+(S.me===w)+'">'+dot(w,true)+PEOPLE[w]+'</button>').join('')+'</div></div></section>'+
@@ -684,7 +698,8 @@ function householdBlock(){
    '<div class="code">'+esc((S.code||'').replace(/(.{4})/g,'$1 ').trim())+'</div>'+
    '<div class="qrwrap"><div class="qrbox" role="img" aria-label="QR kód na pripojenie zariadenia">'+qrSvg(link)+'</div><div class="qrnote"><b>Pripojenie QR kódom</b><p class="small" style="margin:4px 0 0">Na novom zariadení (napr. v mobile) otvorte fotoaparát a naskenujte kód. Otvorí sa aplikácia a pripojí sa k tejto domácnosti. Kód nikomu nezdieľajte.</p></div></div>'+
    '<div class="btns" style="margin-top:12px"><button class="btn ghost" data-act="copyLink" data-v="'+esc(link)+'">Skopírovať odkaz</button><button class="btn ghost" data-act="copyCode" data-v="'+esc(S.code||'')+'">Skopírovať kód</button></div>'+
-   '<button class="link" data-act="disconnect">Odpojiť toto zariadenie</button></section>';
+   '</section>'+pairCard()+
+   '<section class="card dev"><button class="link" data-act="disconnect" style="margin:0">Odpojiť toto zariadenie</button></section>';
 }
 function itemsBlock(){
   const its=itemList(),byG={};
@@ -1158,6 +1173,12 @@ document.addEventListener('click',e=>{
     const key=el.dataset.s?el.dataset.c+'.'+el.dataset.s:el.dataset.c,M=M_(S.month),cur=M.lim[key]||0;
     M.lim[key]=Math.max(0,cur+ +el.dataset.d);render(true);saveLimit(M,key);
   }
+  else if(a==='pairMk'){
+    el.disabled=true;
+    rpc('create_pair_code',{p_code:S.code}).then(r=>{S.pair={code:r.pair,exp:Date.now()+r.ttl*1000};})
+     .catch(e=>{console.error(e);toast(e.status===429?'Príliš veľa kódov. Skúste o chvíľu.':'Kód sa nepodarilo vytvoriť.',true);})
+     .then(()=>render(true));
+  }
   else if(a==='gsel'){const g=el.dataset.g,i=S.sumSel.indexOf(g);if(i>=0)S.sumSel.splice(i,1);else S.sumSel.push(g);store.set('rr_sumsel',JSON.stringify(S.sumSel));render(true);}
   else if(a==='gselAll'){S.sumSel=[];store.set('rr_sumsel','[]');render(true);}
   else if(a==='grp'){S.grp=el.dataset.g;S.expanded=null;render(true);}
@@ -1313,6 +1334,7 @@ function gateView(msg){
   showGate('<div><h1>Rodinný rozpočet</h1><p class="small" style="margin:8px 0 0">Bez hesiel. Zariadenia sa spájajú tajným kódom domácnosti.</p></div>'+
    '<section class="card"><div class="sec-t" style="margin-bottom:8px">Na tomto zariadení som</div><div class="whoseg" id="g-who"></div></section>'+
    '<section class="card"><h3 style="margin:0 0 10px;font-size:16px">Pripojiť sa kódom</h3><label class="fld" for="g-code">Kód domácnosti<input id="g-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></label><button class="btn" id="g-join" style="width:100%;margin-top:14px">Pripojiť</button></section>'+
+   '<section class="card"><h3 style="margin:0 0 6px;font-size:16px">Pripojiť jednorazovým kódom</h3><p class="small" style="margin:0 0 10px">Na už pripojenom zariadení otvorte Plán → Zariadenie a vygenerujte jednorazový kód. Platí 10 minút.</p><label class="fld" for="g-pair">Jednorazový kód<input id="g-pair" type="text" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="ABCD-2345" style="letter-spacing:.12em;text-transform:uppercase"></label><button class="btn" id="g-pairgo" style="width:100%;margin-top:10px">Pripojiť</button></section>'+
    '<section class="card"><h3 style="margin:0 0 6px;font-size:16px">Pripojiť QR kódom</h3><p class="small" style="margin:0 0 12px">Na počítači otvorte Plán → Zariadenie, kde je QR kód, a naskenujte ho kamerou tohto zariadenia.</p><button class="btn ghost" id="g-scan" style="width:100%">Naskenovať QR kód</button></section>'+
    '<section class="card"><h3 style="margin:0 0 6px;font-size:16px">Začať odznova</h3><p class="small" style="margin:0 0 12px">Vytvorí novú domácnosť s vlastným kódom. Na prvé zariadenie.</p><button class="btn ghost" id="g-new" style="width:100%">Vytvoriť novú domácnosť</button></section>'+
    '<div id="g-msg" class="msg bad" role="status">'+esc(msg||'')+'</div>');
@@ -1324,6 +1346,15 @@ function gateView(msg){
     S.me=who;store.set('rr_me',who);S.code=code;
     try{await rpc('get_state',{p_code:code});}catch(e){S.code=null;gateView(e.status?'Kód nepoznáme. Skontrolujte ho.':'Nepodarilo sa pripojiť. Skontrolujte internet.');return;}
     store.set('rr_code',code);boot();
+  };
+  $('g-pairgo').onclick=async()=>{
+    const pr=$('g-pair').value.replace(/[^A-Za-z0-9]/g,'');
+    if(pr.length!==8){gateView('Jednorazový kód má 8 znakov (napr. ABCD-2345).');return;}
+    $('g-pairgo').disabled=true;
+    try{
+      const code=await rpc('redeem_pair_code',{p_pair:pr});
+      S.me=who;store.set('rr_me',who);S.code=code;store.set('rr_code',code);boot();
+    }catch(e){gateView(e.status===429?'Príliš veľa pokusov. Skúste to o niekoľko minút.':e.status?'Kód je neplatný, použitý alebo vypršal. Vygenerujte nový.':'Nepodarilo sa pripojiť. Skontrolujte internet.');}
   };
   $('g-scan').onclick=openScanner;
   $('g-new').onclick=async()=>{
