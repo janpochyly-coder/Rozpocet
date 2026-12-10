@@ -1416,23 +1416,22 @@ html:root[data-style="western"]:not([data-theme="light"]):not(.z) .phone{backgro
 @media (min-width:1000px){.cols>.ob{column-span:all;max-width:1100px}}
 @media (max-width:480px){.tab{font-size:10.5px}.obs b{font-size:17px}.obs>div{padding:10px 10px 8px}}
 
-/* objekty podlžností */
-.objs{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}
-.obj{position:relative;display:flex;flex-direction:column;background:linear-gradient(to top,color-mix(in srgb,#3F9D5F 24%,var(--surface)) var(--p),var(--surface) var(--p));border:1.5px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
-.obj.on{border-color:var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 30%,transparent)}
-.obj.done{border-color:#3F9D5F;background:color-mix(in srgb,#3F9D5F 22%,var(--surface))}
-.obj-b{display:flex;flex-direction:column;gap:6px;align-items:stretch;text-align:left;border:0;background:transparent;padding:12px 12px 8px;min-width:0}
-.obj-t{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
-.obj-t b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.obj-t em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--obacc);border:1px solid currentColor;border-radius:999px;padding:0 6px;flex:none}
-.obj-v{display:block;height:34px;margin:2px 0}
-.obj-s{display:flex;height:100%;border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 45%,transparent);background:var(--c);transition:width .5s ease}
-.obj-s i{display:block;height:100%;transition:width .5s ease}
-.obj-s .g{background:#3F9D5F}
-.obj-s .r{flex:1;background:var(--c)}
-.obj.done .obj-s{background:#3F9D5F;box-shadow:none}
-.obj-n{font-family:var(--f-display);font-size:22px;font-weight:700;line-height:1.1}
-.obj.done .obj-n{color:#2F7D4A;font-size:17px}
-.obj-m{font-size:12px;color:var(--ink-2);line-height:1.3}
-.obj-p{margin:2px 12px 12px;border:0;border-radius:10px;background:var(--action);color:var(--on-action);font-weight:700;font-size:13px;padding:8px;display:flex;align-items:center;justify-content:center;gap:6px}
+/* bubliny podlžností */
+.bubs{--mx:150px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:10px 6px;padding:14px 4px 6px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--obacc) 10%,transparent),transparent 70%),var(--surface);border:1px solid var(--line);border-radius:18px}
+@media (min-width:700px){.bubs{--mx:210px;gap:14px 10px}}
+.bub{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;padding:4px;width:calc(var(--mx)*var(--k) + 8px);max-width:100%;min-width:0;text-align:center}
+.bub-w{position:relative;display:block;width:calc(var(--mx)*var(--k));max-width:100%;aspect-ratio:1;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--c) 55%,transparent);animation:bubf 5s ease-in-out infinite;animation-delay:var(--d)}
+.bub-g{position:absolute;inset:0;border-radius:50%}
+.bub-o{position:absolute;left:50%;top:50%;width:calc(100%*var(--f));aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.65) 0 9%,rgba(255,255,255,0) 30%),radial-gradient(circle at 50% 55%,color-mix(in srgb,var(--c) calc(100% - var(--p)),#3FA765) 0%,color-mix(in srgb,var(--c) calc(100% - var(--p)),#2F8F57) 100%);
+  box-shadow:inset -6px -8px 14px rgba(0,0,0,.18),inset 4px 5px 10px rgba(255,255,255,.28),0 6px 16px color-mix(in srgb,var(--c) 35%,transparent);transition:width .8s cubic-bezier(.3,1.4,.5,1),background .6s}
+.bub-i{font-weight:800;font-size:14px;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.bub.done .bub-o{background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.65) 0 9%,rgba(255,255,255,0) 30%),radial-gradient(circle at 50% 55%,#4BB574,#2F8F57)}
+.bub.done .bub-w{border-color:#3F9D5F}
+.bub.on .bub-w{border-style:solid;border-color:var(--ink)}
+.bub-n{font-size:12.5px;font-weight:700;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)}
+.bub-a{font-size:12px;color:var(--ink-2);margin-top:-4px}
+.bub.done .bub-a{color:#2F8F57;font-weight:700}
+@keyframes bubf{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.bub-w{animation:none}}
 .obmini{padding-bottom:12px}

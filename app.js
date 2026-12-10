@@ -1043,19 +1043,12 @@ function obDetail(M){
 }
 function obObjects(M){
   const mx=Math.max.apply(null,M.rows.map(r=>r.it.total).concat([1]));
-  return '<div class="objs">'+M.rows.map(r=>{
-    const it=r.it,L=obL(it,M.mode),done=r.rem<0.005&&it.total>0,pc=it.total>0?Math.min(100,it.paid/it.total*100):0,w=Math.max(22,it.total/mx*100);
-    const stp=r.sc.length?Math.min(it.step,r.rem):0;
-    return '<div class="obj'+(S.ob.sel===it.id?' on':'')+(done?' done':'')+'" style="--c:'+r.color+';--p:'+pc.toFixed(1)+'%">'+
-     '<button type="button" class="obj-b" data-act="obSel" data-id="'+esc(it.id)+'" aria-label="'+esc(it.name)+'">'+
-      '<span class="obj-t"><b>'+esc(it.name||'bez názvu')+'</b>'+(M.mode==='sej'?'<em>'+L.n+'</em>':'')+'</span>'+
-      '<span class="obj-v"><span class="obj-s" style="width:'+w.toFixed(1)+'%"><i class="g" style="width:'+pc.toFixed(1)+'%"></i><i class="r"></i></span></span>'+
-      '<span class="obj-n num">'+(done?'✓ hotovo':eur(r.rem))+'</span>'+
-      '<span class="obj-m">'+(done?L.paid+' '+eur(it.paid):L.left+' z '+eur(it.total))+'</span>'+
-      '<span class="obj-m">'+(stp?eur(stp)+' mesačne · do '+mlab(r.last):(done?'':'bez splátky'))+'</span>'+
-     '</button>'+
-     (!done&&stp?'<button type="button" class="obj-p" data-act="obPay" data-id="'+esc(it.id)+'">'+ic('check',15)+' '+eur(stp)+'</button>':'')+
-    '</div>';
+  return '<div class="bubs">'+M.rows.map((r,i)=>{
+    const it=r.it,L=obL(it,M.mode),done=r.rem<0.005&&it.total>0,pc=it.total>0?Math.min(100,it.paid/it.total*100):0;
+    const k=Math.max(.42,Math.sqrt(it.total/mx)),f=done?.5:Math.max(.3,Math.sqrt(r.rem/Math.max(it.total,1)));
+    return '<button type="button" class="bub'+(S.ob.sel===it.id?' on':'')+(done?' done':'')+'" data-act="obSel" data-id="'+esc(it.id)+'" style="--c:'+r.color+';--p:'+pc.toFixed(0)+'%;--k:'+k.toFixed(3)+';--f:'+f.toFixed(3)+';--d:'+((i%5)*-1.1)+'s" aria-label="'+esc(it.name)+': '+(done?'hotovo':eur(r.rem))+'">'+
+     '<span class="bub-w"><span class="bub-g"></span><span class="bub-o"><span class="bub-i">'+(done?'✓':Math.round(pc)+'&nbsp;%')+'</span></span></span>'+
+     '<span class="bub-n">'+esc(it.name||'bez názvu')+'</span><span class="bub-a num">'+(done?'hotovo':eur(r.rem))+'</span></button>';
   }).join('')+'</div>';
 }
 function viewOb(){
@@ -1069,7 +1062,7 @@ function viewOb(){
   const fin=M.rows.reduce((m,r)=>r.last&&(!m||r.last>m)?r.last:m,null);
   const mon=sum(M.rows.map(r=>r.sc.length?Math.min(r.it.step,r.rem):0));
   const stats='<div class="obs"><div><span>'+V.rem+'</span><b class="num">'+eur(M.tot)+'</b></div><div><span>'+V.mon+'</span><b class="num">'+eur(mon)+'</b></div><div><span>'+(M.tot<0.005?V.fin:'Hotovo do')+'</span><b>'+(M.tot<0.005?'✓':(fin?mlab(fin):'—'))+'</b></div></div>';
-  const vw='<div class="seg full obseg" role="group" aria-label="Zobrazenie"><button type="button" data-act="obView" data-v="obj" aria-pressed="'+(S.ob.view==='obj')+'">Objekty</button><button type="button" data-act="obView" data-v="map" aria-pressed="'+(S.ob.view==='map')+'">Časová mapa</button></div>';
+  const vw='<div class="seg full obseg" role="group" aria-label="Zobrazenie"><button type="button" data-act="obView" data-v="obj" aria-pressed="'+(S.ob.view==='obj')+'">Bubliny</button><button type="button" data-act="obView" data-v="map" aria-pressed="'+(S.ob.view==='map')+'">Časová mapa</button></div>';
   const sl=S.ob.view==='obj'?obObjects(M)+(M.cut?'':'')+'<div class="card obmap obmini"><div class="obmap-h"><label class="obsl" for="ob-sl"><span>Cez čas</span><input id="ob-sl" type="range" min="0" max="'+(M.N-1)+'" step="1" value="'+Math.min(S.ob.col,M.N-1)+'"></label><p class="small" id="ob-info">'+obInfo(M)+'</p></div></div>':'<div class="card obmap"><div class="obmap-h"><label class="obsl" for="ob-sl"><span>Cez čas</span><input id="ob-sl" type="range" min="0" max="'+(M.N-1)+'" step="1" value="'+Math.min(S.ob.col,M.N-1)+'"></label><p class="small" id="ob-info">'+obInfo(M)+'</p></div>'+obTimeline(M)+(M.cut?'<p class="small" style="margin:8px 0 0">Mapa ukazuje najbližších 6 rokov.</p>':'')+'</div>';
   return '<div class="ob '+mode+'">'+hd+seg+stats+vw+sl+obDetail(M)+acts+'</div>';
 }
