@@ -1046,7 +1046,7 @@ function obObjects(M){
   return '<div class="bubs">'+M.rows.map((r,i)=>{
     const it=r.it,L=obL(it,M.mode),done=r.rem<0.005&&it.total>0,pc=it.total>0?Math.min(100,it.paid/it.total*100):0;
     const k=Math.max(.42,Math.sqrt(it.total/mx)),f=done?.5:Math.max(.3,Math.sqrt(r.rem/Math.max(it.total,1)));
-    return '<button type="button" class="bub'+(S.ob.sel===it.id?' on':'')+(done?' done':'')+'" data-act="obSel" data-id="'+esc(it.id)+'" style="--c:'+r.color+';--p:'+pc.toFixed(0)+'%;--k:'+k.toFixed(3)+';--f:'+f.toFixed(3)+';--d:'+((i%5)*-1.1)+'s" aria-label="'+esc(it.name)+': '+(done?'hotovo':eur(r.rem))+'">'+
+    return '<button type="button" class="bub'+(S.ob.sel===it.id?' on':'')+(done?' done':'')+'" data-act="obSel" data-id="'+esc(it.id)+'" style="--c:#D0645A;--p:'+pc.toFixed(0)+'%;--k:'+k.toFixed(3)+';--f:'+f.toFixed(3)+';--d:'+((i%5)*-1.1)+'s" aria-label="'+esc(it.name)+': '+(done?'hotovo':eur(r.rem))+'">'+
      '<span class="bub-w"><span class="bub-g"></span><span class="bub-o"><span class="bub-i">'+(done?'✓':Math.round(pc)+'&nbsp;%')+'</span></span></span>'+
      '<span class="bub-n">'+esc(it.name||'bez názvu')+'</span><span class="bub-a num">'+(done?'hotovo':eur(r.rem))+'</span></button>';
   }).join('')+'</div>';
@@ -1141,6 +1141,18 @@ function obImport(txt,replace){
   if(!out.length)return 0;
   const d=obDoc();d[mode]=replace?out:d[mode].concat(out);
   obSave();return out.length;
+}
+function obHashImport(){
+  const m=/[#&]ob=([A-Za-z0-9_-]+)/.exec(location.hash);if(!m)return;
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+  try{
+    const b=m[1].replace(/-/g,'+').replace(/_/g,'/'),j=JSON.parse(decodeURIComponent(escape(atob(b+'==='.slice((b.length+3)%4)))));
+    if(!Array.isArray(j)||!j.length)return;
+    if(!confirm('Importovať '+j.length+' podlžností do zoznamu? Doterajší zoznam Podlžností sa nahradí.'))return;
+    const d=obDoc();d.mode='dlh';
+    d.dlh=j.map(x=>({id:'o'+Math.random().toString(36).slice(2,9),name:String(x.n).slice(0,80),total:+x.t||0,step:+x.s||0,paid:0,next:isYmd(x.d)?x.d:'',end:'',src:'',kind:'zb',log:[]}));
+    S.ob.sel=null;S.ob.col=0;S.tab='ob';obSave();
+  }catch(e){console.error(e);}
 }
 function obSubmit(){
   const d=S.ob.dlg;if(!d)return;const mode=obDoc().mode,msg=t=>{const m=$('ob-msg');if(m)m.textContent=t;};
@@ -1615,6 +1627,7 @@ async function boot(){
     const r=await loadAll(false,true);
     if(r==='gate')return gateView();
     try{await loadOb();}catch(e){console.error(e);}
+    obHashImport();
     hideGate();S.tab='home';applyHash();render();
   }catch(e){
     console.error(e);
