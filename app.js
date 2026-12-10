@@ -49,6 +49,8 @@ const I={
  grid:'<path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/>',
  pie:'<path d="M21.2 15.9A10 10 0 1 1 8 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10z"/>',
  bars:'<path d="M12 20V10M18 20V4M6 20v-4"/>',
+ ob:'<path d="M3 6h9M7 12h14M3 18h11"/><circle cx="15" cy="6" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="17" cy="18" r="1.6"/>',
+ sej:'<path d="M8 3h8M9 3v3h6V3M6.500 6h11l1 15h-13z"/><path d="M12 10v7M9.500 12.500h5"/>',
  cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
  left:'<path d="M15 18l-6-6 6-6"/>',
@@ -94,11 +96,11 @@ const IW={
  scroll:'<path d="M8 4h10.500A1.500 1.500 0 0 1 20 5.500V7H10"/><path d="M8 4a2 2 0 0 0-2 2v11.500A2.500 2.500 0 0 0 8.500 20h8A2.500 2.500 0 0 0 19 17.500V7"/><path d="M10 11h6M10 14.500h4"/>',
  cactus:'<path d="M12 21V6a2 2 0 0 1 4 0v0M12 21V6a2 2 0 0 0-4 0"/><path d="M12 21V4.500a2 2 0 0 1 4 0V21M5.500 12.500v-2a2 2 0 0 1 4 0v3.500h2.500M18.500 11v-2a2 2 0 0 0-4 0v4.500H12M8 21h8"/>'
 };
-const WMAP={home:'barn',cart:'wagon',car:'wheel',drop:'bottle',shirt:'vest',phone:'telegraph',signal:'telegraph',cash:'sack',trend:'nuggets',archive:'chest',shield:'badge',compass:'wheel',gift:'dynamite',brief:'saddlebag',dots:'horseshoe',bolt:'lantern',utensils:'pan',fuel:'barrel',wrench:'pickaxe',road:'tracks',key:'key2',music:'harmonica',play:'harmonica',chat:'telegram',sparkle:'star',bag:'sack',medical:'bottle',book:'ledger',child:'boot',user:'hat',users:'hat',card:'poster',coin:'coin2',building:'saloon',luggage:'train',star:'star',percent:'church',palette:'scroll',umbrella:'badge',clip:'scroll',grid:'sheriff',pie:'sack',bars:'nuggets',cal:'scroll',file:'scroll'};
+const WMAP={home:'barn',cart:'wagon',car:'wheel',drop:'bottle',shirt:'vest',phone:'telegraph',signal:'telegraph',cash:'sack',trend:'nuggets',archive:'chest',shield:'badge',compass:'wheel',gift:'dynamite',brief:'saddlebag',dots:'horseshoe',bolt:'lantern',utensils:'pan',fuel:'barrel',wrench:'pickaxe',road:'tracks',key:'key2',music:'harmonica',play:'harmonica',chat:'telegram',sparkle:'star',bag:'sack',medical:'bottle',book:'ledger',child:'boot',user:'hat',users:'hat',card:'poster',coin:'coin2',building:'saloon',luggage:'train',star:'star',percent:'church',palette:'scroll',umbrella:'badge',clip:'scroll',grid:'sheriff',pie:'sack',bars:'nuggets',cal:'scroll',file:'scroll',ob:'ledger',sej:'chest'};
 const PXB={"heart": [".##..##.", "########", "########", "########", ".######.", "..####..", "...##...", "........"], "house": ["...##...", "..####..", ".######.", "########", ".#....#.", ".#.##.#.", ".#.##.#.", ".######."], "cart": ["#.......", "########", ".#.####.", ".######.", ".######.", "..#..#..", "..#..#..", "........"], "coin": ["..####..", ".#....#.", "#..##..#", "#..##..#", "#..##..#", "#..##..#", ".#....#.", "..####.."], "star": ["...##...", "...##...", "########", ".######.", "..####..", ".##..##.", ".#....#.", "........"], "bolt": ["....###.", "...###..", "..###...", ".######.", "...###..", "..##....", ".##.....", ".#......"], "drop": ["...##...", "...##...", "..####..", ".######.", "########", "########", ".######.", "..####.."], "shirt": ["#.####.#", "########", "########", ".######.", ".######.", ".######.", ".######.", "........"], "phone": [".######.", ".#....#.", ".#....#.", ".#....#.", ".#....#.", ".#....#.", ".#.##.#.", ".######."], "key": ["..###...", ".#...#..", ".#...#..", "..###...", "...#....", "...##...", "...#....", "...##..."], "book": [".######.", "##....##", "##.##.##", "##....##", "##.##.##", "##....##", ".######.", "........"], "user": ["..####..", ".######.", ".######.", "..####..", "...##...", ".######.", "########", "########"], "floppy": ["########", "#.####.#", "#.####.#", "########", "#......#", "#.####.#", "#.####.#", "########"], "cassette": ["########", "#......#", "#.#..#.#", "#......#", "#.####.#", "########", "#.#..#.#", "########"], "joystick": ["...##...", "...##...", "...##...", "...##...", "..####..", ".######.", "########", "########"], "tv": ["..#..#..", "...##...", ".######.", "##....##", "##....##", "##....##", ".######.", "........"], "invader": ["..#..#..", "...##...", "..####..", ".##..##.", "########", "#.####.#", "#.#..#.#", "...##..."], "battery": ["..####..", "########", "#......#", "#.####.#", "#......#", "#.####.#", "#......#", "########"], "bell": ["...##...", "..####..", "..####..", ".######.", ".######.", "########", "........", "...##..."], "car": ["........", "..####..", ".######.", "########", "########", "########", ".##..##.", ".##..##."], "cup": ["######..", "########", "######.#", "########", ".####...", "########", "........", "........"], "gear": ["...##...", "#.####.#", ".######.", "###..###", "###..###", ".######.", "#.####.#", "...##..."], "chart": ["......##", "......##", "...##.##", "...##.##", ".#.##.##", ".#.##.##", "########", "........"]};
 const pxIcon=k=>{const r=PXB[k];let d='';r.forEach((row,y)=>{for(let x=0;x<8;x++)if(row[x]==='#')d+='M'+(x*3)+' '+(y*3)+'h3v3h-3z';});return '<path fill="currentColor" stroke="none" shape-rendering="crispEdges" d="'+d+'"/>';};
 const IR={};Object.keys(PXB).forEach(k=>{IR[k]=pxIcon(k);});
-const RMAP={home:'house',cart:'cart',car:'car',heart:'heart',drop:'drop',shirt:'shirt',phone:'phone',signal:'bell',cash:'invader',trend:'chart',archive:'floppy',shield:'battery',compass:'gear',gift:'star',brief:'floppy',dots:'gear',bolt:'bolt',utensils:'cup',fuel:'drop',wrench:'gear',road:'car',key:'key',music:'bell',play:'invader',chat:'phone',sparkle:'star',bag:'cart',medical:'heart',book:'book',child:'invader',user:'user',users:'user',card:'floppy',coin:'coin',building:'house',luggage:'cassette',star:'star',percent:'coin',palette:'joystick',umbrella:'battery',clip:'cassette',grid:'tv',pie:'coin',bars:'chart',cal:'floppy',file:'floppy'};
+const RMAP={home:'house',cart:'cart',car:'car',heart:'heart',drop:'drop',shirt:'shirt',phone:'phone',signal:'bell',cash:'invader',trend:'chart',archive:'floppy',shield:'battery',compass:'gear',gift:'star',brief:'floppy',dots:'gear',bolt:'bolt',utensils:'cup',fuel:'drop',wrench:'gear',road:'car',key:'key',music:'bell',play:'invader',chat:'phone',sparkle:'star',bag:'cart',medical:'heart',book:'book',child:'invader',user:'user',users:'user',card:'floppy',coin:'coin',building:'house',luggage:'cassette',star:'star',percent:'coin',palette:'joystick',umbrella:'battery',clip:'cassette',grid:'tv',pie:'coin',bars:'chart',cal:'floppy',file:'floppy',ob:'chart',sej:'coin'};
 const styleName=()=>document.documentElement.getAttribute('data-style')||'';
 const isWest=()=>styleName()==='western';
 const isRetro=()=>styleName()==='retro';
@@ -942,7 +944,234 @@ async function doSwitch(){
 }
 
 /* ---------- shell ---------- */
-const TABS=[['home','Prehľad','grid'],['bud','Rozpočet','pie'],null,['ana','Analytika','bars'],['plan','Plán','cal']];
+/* ---------- Podlžnosti / Sejba (časová mapa) ---------- */
+S.ob={doc:null,ts:0,loaded:false,sel:null,col:0,dirty:false};
+const OB_DLH={tab:'Podlžnosti',icon:'ob',rem:'Zostáva splatiť',mon:'Mesačne spolu',fin:'Bez podlžností',paid:'Splatené',total:'Dlžná suma',step:'Splátka',next:'Ďalšia splátka',pay:'Zaplatiť splátku',add:'Nová podlžnosť',left:'zostáva',empty:'Zatiaľ tu nie sú žiadne podlžnosti.'};
+const OB_KIND={
+  zb:{n:'Zbierka',paid:'Vyzbierané',total:'Cieľ',step:'Príspevok',next:'Ďalší príspevok',pay:'Pridať príspevok',left:'chýba'},
+  po:{n:'Požičané',paid:'Vrátené',total:'Požičaná suma',step:'Vrátenie',next:'Ďalšie vrátenie',pay:'Zapísať vrátenie',left:'ostáva vrátiť'},
+  da:{n:'Dar',paid:'Darované',total:'Suma daru',step:'Dávka',next:'Ďalšia dávka',pay:'Zapísať dar',left:'ostáva darovať'}
+};
+const OB_SEJ={tab:'Sejba',icon:'sej',rem:'Zostáva zozbierať',mon:'Mesačne spolu',fin:'Všetko hotové',add:'Nová položka',empty:'Sejba je zatiaľ prázdna. Pridajte zbierku, požičanie alebo dar.'};
+const obV=m=>m==='sej'?OB_SEJ:OB_DLH;
+const obL=(it,mode)=>mode==='sej'?OB_KIND[it.kind]||OB_KIND.zb:OB_DLH;
+const OB_COL=['#D0645A','#E0953F','#C2A92E','#5FA146','#34A09B','#4A86C8','#7A6AC9','#B560B0','#8B7B6B','#4E9A74'];
+const MON=['jan','feb','mar','apr','máj','jún','júl','aug','sep','okt','nov','dec'];
+const ymd=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const dmy=d=>d.getDate()+'. '+(d.getMonth()+1)+'. '+d.getFullYear();
+const mlab=d=>MON[d.getMonth()]+' '+String(d.getFullYear()).slice(2);
+function addM(d,n){const t=new Date(d.getFullYear(),d.getMonth()+n,1);t.setDate(Math.min(d.getDate(),new Date(t.getFullYear(),t.getMonth()+1,0).getDate()));return t;}
+const isYmd=s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d$/.test(s);
+function obNorm(d){
+  const o={mode:'dlh',dlh:[],sej:[]};
+  if(d&&typeof d==='object'){
+    if(d.mode==='sej')o.mode='sej';
+    ['dlh','sej'].forEach(k=>{if(Array.isArray(d[k]))o[k]=d[k].filter(x=>x&&typeof x==='object').map(x=>({id:String(x.id||('o'+Math.random().toString(36).slice(2,9))),name:String(x.name||'').slice(0,80),total:+x.total||0,step:+x.step||0,paid:+x.paid||0,next:isYmd(x.next)?x.next:'',end:isYmd(x.end)?x.end:'',src:String(x.src||'').slice(0,80),kind:OB_KIND[x.kind]?x.kind:'zb',log:Array.isArray(x.log)?x.log.filter(l=>l&&isYmd(l.d)).map(l=>({d:l.d,a:+l.a||0})).slice(-200):[]}));});
+  }
+  return o;
+}
+const obDoc=()=>S.ob.doc||(S.ob.doc=obNorm(null));
+function obStart(it){
+  if(!isYmd(it.next))return new Date(TODAY.getFullYear(),TODAY.getMonth()+1,1);
+  const b=parseD(it.next);let d=b,n=0;
+  while(d<TODAY&&n<600){n++;d=addM(b,n);}
+  return d;
+}
+function obSched(it){
+  let rem=Math.max(0,it.total-it.paid);const st=it.step,out=[];
+  if(rem<0.005||st<=0)return out;
+  const b=obStart(it);
+  while(rem>0.005&&out.length<600){const a=Math.min(st,rem);out.push({d:addM(b,out.length),a});rem-=a;}
+  return out;
+}
+const obCi=d=>(d.getFullYear()-TODAY.getFullYear())*12+d.getMonth()-TODAY.getMonth();
+function obModel(){
+  const doc=obDoc(),mode=doc.mode;
+  const rows=doc[mode].map((it,i)=>{const sc=obSched(it);return{it,i,rem:Math.max(0,it.total-it.paid),sc,last:sc.length?sc[sc.length-1].d:null,color:OB_COL[i%OB_COL.length]};});
+  rows.sort((a,b)=>(a.sc.length?0:1)-(b.sc.length?0:1)||(a.last-b.last)||(b.rem-a.rem));
+  let N=12;rows.forEach(r=>{if(r.last)N=Math.max(N,obCi(r.last)+1);if(isYmd(r.it.end))N=Math.max(N,obCi(parseD(r.it.end))+1);});
+  const cut=N>72;N=Math.min(N,72);
+  const ms=new Array(N).fill(0);
+  rows.forEach(r=>r.sc.forEach(p=>{const c=obCi(p.d);if(c>=0&&c<N)ms[c]+=p.a;}));
+  const tot=sum(rows.map(r=>r.rem));let acc=tot;
+  const cum=ms.map(v=>{acc-=v;return Math.max(0,acc);});
+  return{mode,rows,N,cut,ms,cum,tot};
+}
+const OB_W=46,OB_LW=124;
+function obInfo(M){
+  const k=Math.min(Math.max(S.ob.col,0),M.N-1),d=new Date(TODAY.getFullYear(),TODAY.getMonth()+k,1),V=obV(M.mode);
+  const fin=M.rows.filter(r=>r.last&&obCi(r.last)===k).map(r=>esc(r.it.name));
+  return '<b>'+mlab(d)+'</b> · '+(k===0?'dnes ':'')+V.rem.toLowerCase()+' <b class="num">'+eur(M.cum[k])+'</b> · v tomto mesiaci <b class="num">'+eur(M.ms[k])+'</b>'+(fin.length?' · končí: '+fin.join(', '):'');
+}
+function obSpark(M){
+  const W=M.N,H=100,t=M.tot||1;
+  const pts=M.cum.map((v,k)=>(k+.5)+','+(H-H*v/t));
+  const line='0,'+0+' '+pts.join(' ');
+  return '<svg class="tl-sp" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,'+H+' 0,0 '+pts.join(' ')+' '+W+','+H+'" class="a"/><polyline points="0,0 '+pts.join(' ')+'" class="l" vector-effect="non-scaling-stroke"/><line id="ob-mk" class="mk" x1="'+(S.ob.col+.5)+'" x2="'+(S.ob.col+.5)+'" y1="0" y2="'+H+'" vector-effect="non-scaling-stroke"/></svg>';
+}
+function obTimeline(M){
+  const N=M.N,w=OB_LW+N*OB_W;
+  let h='<div class="tl-r tl-h"><div class="tl-n"></div>';
+  for(let k=0;k<N;k++){const d=new Date(TODAY.getFullYear(),TODAY.getMonth()+k,1);h+='<button type="button" class="tl-c h'+(k===0?' now':'')+(d.getMonth()===0&&k?' ny':'')+(k===S.ob.col?' sel':'')+'" data-act="obCol" data-c="'+k+'">'+mlab(d)+'</button>';}
+  h+='</div><div class="tl-r tl-sr"><div class="tl-n tl-sn">'+(M.mode==='sej'?'Zostáva':'Zostatok')+'</div><div class="tl-spw" style="width:'+(N*OB_W)+'px">'+obSpark(M)+'</div></div>';
+  M.rows.forEach(r=>{
+    const it=r.it,sel=S.ob.sel===it.id,byC={};r.sc.forEach(p=>{byC[obCi(p.d)]=p;});
+    const li=r.last?obCi(r.last):-1,end=isYmd(it.end)?parseD(it.end):null,late=end&&r.last&&r.last>end;
+    h+='<div class="tl-r'+(sel?' on':'')+(r.rem<0.005?' done':'')+'" style="--c:'+r.color+'"><button type="button" class="tl-n" data-act="obSel" data-id="'+esc(it.id)+'"><i></i><span>'+esc(it.name||'bez názvu')+'<small class="num">'+(r.rem<0.005?'hotovo':eur(r.rem))+(late?' · po termíne':'')+'</small></span></button>';
+    for(let k=0;k<N;k++){
+      const p=byC[k],sl=k===S.ob.col?' sel':'',tg=end&&obCi(end)===k?' tg':'';
+      if(p)h+='<button type="button" class="tl-c p'+(k===li?' last':'')+(byC[k-1]?' j':'')+sl+tg+'" data-act="obCol" data-c="'+k+'" data-id="'+esc(it.id)+'" title="'+esc(it.name)+' · '+dmy(p.d)+' · '+eur(p.a)+'">'+NF0.format(Math.round(p.a))+'</button>';
+      else h+='<span class="tl-c'+sl+tg+'" data-c="'+k+'"></span>';
+    }
+    h+='</div>';
+  });
+  h+='<div class="tl-r tl-t"><div class="tl-n tl-sn">Spolu / mesiac</div>'+M.ms.map((v,k)=>'<span class="tl-c num'+(k===S.ob.col?' sel':'')+'" data-c="'+k+'">'+(v?NF0.format(Math.round(v)):'')+'</span>').join('')+'</div>';
+  return '<div class="tl-sc" id="tl-sc"><div class="tl" style="width:'+w+'px">'+h+'</div></div>';
+}
+function obDetail(M){
+  const r=M.rows.find(x=>x.it.id===S.ob.sel);if(!r)return '';
+  const it=r.it,L=obL(it,M.mode),pc=it.total>0?Math.min(100,it.paid/it.total*100):0;
+  const first=r.sc[0],end=isYmd(it.end)?parseD(it.end):null;
+  const plan=r.sc.length?r.sc.length+'× po '+eur(it.step)+' · prvá '+dmy(first.d)+' · posledná '+dmy(r.last):(r.rem<0.005?'Hotovo':'Bez pravidelnej splátky');
+  const log=it.log.slice().reverse().slice(0,8).map((l,i)=>'<li><span class="num">'+dmy(parseD(l.d))+'</span><b class="num">'+eur(l.a)+'</b><button type="button" class="lx" data-act="obLogDel" data-id="'+esc(it.id)+'" data-i="'+(it.log.length-1-i)+'" aria-label="Odstrániť zápis">'+ic('x',14)+'</button></li>').join('');
+  return '<section class="card obd" style="--c:'+r.color+'"><div class="obd-h"><h3><i></i>'+esc(it.name||'bez názvu')+(M.mode==='sej'?'<span class="obk">'+L.n+'</span>':'')+'</h3><button type="button" class="x" data-act="obSel" data-id="" aria-label="Zavrieť">'+ic('x',16)+'</button></div>'+
+   '<div class="track"><div class="fill" style="width:'+pc+'%"></div></div>'+
+   '<p class="obd-s"><span>'+L.paid+' <b class="num">'+eur(it.paid)+'</b> z <b class="num">'+eur(it.total)+'</b></span><span>'+L.left+' <b class="num">'+eur(r.rem)+'</b></span></p>'+
+   '<p class="small">'+plan+(end?' · termín '+dmy(end)+(r.last&&r.last>end?' (<b style="color:var(--bad)">nestíha sa</b>)':''):'')+(it.src?' · zdroj: '+esc(it.src):'')+'</p>'+
+   '<div class="btns">'+(r.rem>0.005?'<button type="button" class="btn sm" data-act="obPay" data-id="'+esc(it.id)+'">'+L.pay+(it.step>0?' '+eur(Math.min(it.step,r.rem)):'')+'</button><button type="button" class="btn ghost sm" data-act="obPayX" data-id="'+esc(it.id)+'">Iná suma</button>':'')+'<button type="button" class="btn ghost sm" data-act="obEdit" data-id="'+esc(it.id)+'">Upraviť</button></div>'+
+   (log?'<ul class="oblog">'+log+'</ul>':'')+'</section>';
+}
+function viewOb(){
+  const doc=obDoc(),mode=doc.mode,V=obV(mode);
+  const hd='<div class="sh"><h1>'+V.tab+'</h1><div class="sh-r">'+themeBtn()+'</div></div>';
+  const seg='<div class="seg full obseg" role="group" aria-label="Režim karty"><button type="button" data-act="obMode" data-v="dlh" aria-pressed="'+(mode==='dlh')+'">Podlžnosti</button><button type="button" data-act="obMode" data-v="sej" aria-pressed="'+(mode==='sej')+'">Sejba</button></div>';
+  if(!S.ob.loaded)return hd+seg+'<div class="card"><p class="small" style="margin:0">Načítavam…</p></div>';
+  const M=obModel();
+  const acts='<div class="btns obact"><button type="button" class="btn sm" data-act="obAdd">'+ic('plus',16)+' '+V.add+'</button><button type="button" class="btn ghost sm" data-act="obImp">Vložiť z tabuľky</button></div>';
+  if(!M.rows.length)return '<div class="ob '+mode+'">'+hd+seg+'<section class="card"><p style="margin:0 0 12px">'+V.empty+'</p>'+acts+'</section></div>';
+  const fin=M.rows.reduce((m,r)=>r.last&&(!m||r.last>m)?r.last:m,null);
+  const mon=sum(M.rows.map(r=>r.sc.length?Math.min(r.it.step,r.rem):0));
+  const stats='<div class="obs"><div><span>'+V.rem+'</span><b class="num">'+eur(M.tot)+'</b></div><div><span>'+V.mon+'</span><b class="num">'+eur(mon)+'</b></div><div><span>'+(M.tot<0.005?V.fin:'Hotovo do')+'</span><b>'+(M.tot<0.005?'✓':(fin?mlab(fin):'—'))+'</b></div></div>';
+  const sl='<div class="card obmap"><div class="obmap-h"><label class="obsl" for="ob-sl"><span>Cez čas</span><input id="ob-sl" type="range" min="0" max="'+(M.N-1)+'" step="1" value="'+Math.min(S.ob.col,M.N-1)+'"></label><p class="small" id="ob-info">'+obInfo(M)+'</p></div>'+obTimeline(M)+(M.cut?'<p class="small" style="margin:8px 0 0">Mapa ukazuje najbližších 6 rokov.</p>':'')+'</div>';
+  return '<div class="ob '+mode+'">'+hd+seg+stats+sl+obDetail(M)+acts+'</div>';
+}
+function obPaint(){
+  const M=obModel(),k=Math.min(Math.max(S.ob.col,0),M.N-1);S.ob.col=k;
+  document.querySelectorAll('.tl [data-c]').forEach(e=>e.classList.toggle('sel',+e.dataset.c===k));
+  const i=$('ob-info');if(i)i.innerHTML=obInfo(M);
+  const m=$('ob-mk');if(m){m.setAttribute('x1',k+.5);m.setAttribute('x2',k+.5);}
+}
+function obScrollTo(k){const sc=$('tl-sc');if(sc)sc.scrollTo({left:Math.max(0,k*OB_W-(sc.clientWidth-OB_LW)/2),behavior:'smooth'});}
+let obT=null;
+function obSave(){S.ob.dirty=true;clearTimeout(obT);obT=setTimeout(obFlush,300);}
+async function obFlush(){
+  clearTimeout(obT);if(!S.ob.dirty||!S.code)return;
+  S.busy++;
+  try{const r=await rpc('set_oblig',{p_code:S.code,p_doc:JSON.stringify(S.ob.doc)});S.ob.ts=r.ts;S.ob.dirty=false;}
+  catch(e){console.error(e);toast('Nepodarilo sa uložiť. Skontrolujte internet.',true);}
+  finally{S.busy--;}
+}
+async function loadOb(){
+  if(!S.code||S.ob.dirty)return false;
+  const r=await rpc('get_oblig',{p_code:S.code});
+  if(S.ob.loaded&&r.ts===S.ob.ts)return false;
+  let d=null;try{d=r.doc?JSON.parse(r.doc):null;}catch(e){}
+  S.ob.doc=obNorm(d);S.ob.ts=r.ts;S.ob.loaded=true;return true;
+}
+const obItem=id=>{const l=obDoc()[obDoc().mode];return l.find(x=>x.id===id);};
+const obNum=s=>{const v=parseFloat(String(s||'').replace(/[\s €]/g,'').replace(',','.'));return isFinite(v)?v:null;};
+function obDlg(d){
+  S.idlg={ob:1};S.ob.dlg=d;const mode=obDoc().mode;let h='';
+  if(d.t==='edit'){
+    const it=d.it,L=obL(it,mode);
+    h='<form class="sheet" id="obform" novalidate aria-label="'+esc(OB_DLH.add)+'"><header><h2>'+(d.add?obV(mode).add:'Upraviť')+'</h2><button type="button" class="x" data-act="obClose" aria-label="Zavrieť">'+ic('x',18)+'</button></header>'+
+     '<label class="fld" for="ob-name">Názov<input id="ob-name" type="text" maxlength="80" autocomplete="off" value="'+esc(it.name)+'"></label>'+
+     (mode==='sej'?'<div><div class="sec-t" style="margin-bottom:8px">Druh</div><div class="subchips" id="ob-kind">'+Object.keys(OB_KIND).map(k=>'<button type="button" class="sc" data-act="obKind" data-k="'+k+'" aria-pressed="'+(it.kind===k)+'">'+OB_KIND[k].n+'</button>').join('')+'</div></div>':'')+
+     '<label class="fld" for="ob-total"><span id="ob-l-total">'+L.total+'</span><input id="ob-total" type="text" inputmode="decimal" autocomplete="off" value="'+(it.total?String(it.total).replace('.',','):'')+'"></label>'+
+     '<label class="fld" for="ob-step"><span id="ob-l-step">'+L.step+' (mesačne)</span><input id="ob-step" type="text" inputmode="decimal" autocomplete="off" value="'+(it.step?String(it.step).replace('.',','):'')+'"></label>'+
+     '<label class="fld" for="ob-paid"><span id="ob-l-paid">Doteraz '+L.paid.toLowerCase()+'</span><input id="ob-paid" type="text" inputmode="decimal" autocomplete="off" value="'+(it.paid?String(it.paid).replace('.',','):'')+'"></label>'+
+     '<label class="fld" for="ob-next"><span id="ob-l-next">'+L.next+' (dátum)</span><input id="ob-next" type="date" value="'+esc(it.next)+'"></label>'+
+     '<label class="fld" for="ob-end">Cieľový termín (nepovinné)<input id="ob-end" type="date" value="'+esc(it.end)+'"></label>'+
+     '<label class="fld" for="ob-src">Zdroj / poznámka<input id="ob-src" type="text" maxlength="80" autocomplete="off" value="'+esc(it.src)+'"></label>'+
+     '<div class="msg bad" id="ob-msg" role="alert"></div><button class="btn" type="submit">Uložiť</button>'+(d.add?'':'<button type="button" class="btn ghost danger" data-act="obDel">Odstrániť</button>')+'</form>';
+  }else if(d.t==='pay'){
+    const it=d.it,L=obL(it,mode);
+    h='<form class="sheet" id="obform" novalidate aria-label="Zápis"><header><h2>'+L.pay+'</h2><button type="button" class="x" data-act="obClose" aria-label="Zavrieť">'+ic('x',18)+'</button></header>'+
+     '<p class="small" style="margin:0">'+esc(it.name)+'</p>'+
+     '<label class="fld" for="ob-amt">Suma (€)<input id="ob-amt" type="text" inputmode="decimal" autocomplete="off" value="'+(it.step?String(Math.min(it.step,Math.max(0,it.total-it.paid))).replace('.',','):'')+'"></label>'+
+     '<label class="fld" for="ob-date">Dátum<input id="ob-date" type="date" value="'+ymd(TODAY)+'"></label>'+
+     '<div class="msg bad" id="ob-msg" role="alert"></div><button class="btn" type="submit">Zapísať</button></form>';
+  }else{
+    h='<form class="sheet" id="obform" novalidate aria-label="Import"><header><h2>Vložiť z tabuľky</h2><button type="button" class="x" data-act="obClose" aria-label="Zavrieť">'+ic('x',18)+'</button></header>'+
+     '<p class="small" style="margin:0">V Exceli označte bunky (stĺpce: Názov, Celková suma, Splátky, Dátum splátky, Dátum splatenia, Zdroj), skopírujte ich a vložte sem. Hlavičku riadok môžete nechať.</p>'+
+     '<textarea id="ob-ta" rows="8" class="obta" placeholder="Pochylí&#9;7250&#9;1000"></textarea>'+
+     '<label class="dt"><input type="checkbox" id="ob-rep"'+(obDoc()[mode].length?'':' checked')+'> Nahradiť doterajší zoznam</label>'+
+     '<div class="msg bad" id="ob-msg" role="alert"></div><button class="btn" type="submit">Importovať</button></form>';
+  }
+  $('idlg').innerHTML=h;$('idlg').hidden=false;
+  setTimeout(()=>{const n=$('ob-name')||$('ob-amt')||$('ob-ta');if(n)n.focus();},30);
+}
+function obParseDate(s){
+  s=String(s||'').trim();if(!s)return '';
+  let m=/^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(s);if(m)return m[1]+'-'+pad2(+m[2])+'-'+pad2(+m[3]);
+  m=/^(\d{1,2})\.\s*(\d{1,2})\.\s*(\d{2,4})/.exec(s);if(m){let y=+m[3];if(y<100)y+=2000;return y+'-'+pad2(+m[2])+'-'+pad2(+m[1]);}
+  return '';
+}
+function obImport(txt,replace){
+  const mode=obDoc().mode,out=[];
+  txt.split(/\r?\n/).forEach(line=>{
+    if(!line.trim())return;
+    const c=line.split(line.indexOf('\t')>=0?'\t':';').map(x=>x.trim());
+    if(/^názov$/i.test(c[0]))return;
+    const total=obNum(c[1]);if(!c[0]||total===null)return;
+    const st=obNum(c[2]);
+    out.push({id:'o'+Math.random().toString(36).slice(2,9),name:c[0].slice(0,80),total,step:st===null?0:st,paid:0,next:obParseDate(c[3]),end:obParseDate(c[4]),src:(c[5]||'').slice(0,80),kind:'zb',log:[]});
+  });
+  if(!out.length)return 0;
+  const d=obDoc();d[mode]=replace?out:d[mode].concat(out);
+  obSave();return out.length;
+}
+function obSubmit(){
+  const d=S.ob.dlg;if(!d)return;const mode=obDoc().mode,msg=t=>{const m=$('ob-msg');if(m)m.textContent=t;};
+  if(d.t==='edit'){
+    const name=$('ob-name').value.trim();if(!name){msg('Zadajte názov.');return;}
+    const total=obNum($('ob-total').value),step=obNum($('ob-step').value)||0,paid=obNum($('ob-paid').value)||0;
+    if(total===null||total<0){msg('Suma musí byť číslo.');return;}
+    if(step<0||paid<0){msg('Hodnoty nemôžu byť záporné.');return;}
+    const it=d.it;
+    Object.assign(it,{name:name,total:total,step:step,paid:paid,next:$('ob-next').value||'',end:$('ob-end').value||'',src:$('ob-src').value.trim(),kind:d.kind||it.kind});
+    if(d.add)obDoc()[mode].push(it);
+    S.ob.sel=it.id;
+  }else if(d.t==='pay'){
+    const a=obNum($('ob-amt').value),dt=$('ob-date').value;
+    if(!(a>0)){msg('Zadajte sumu.');return;}if(!isYmd(dt)){msg('Zadajte dátum.');return;}
+    d.it.paid=Math.round((d.it.paid+a)*100)/100;d.it.log.push({d:dt,a:a});
+  }else{
+    const n=obImport($('ob-ta').value,$('ob-rep').checked);
+    if(!n){msg('Nenašiel sa žiadny platný riadok (názov a suma).');return;}
+    toast('Importované: '+n);
+  }
+  obSave();closeIdlg();S.ob.dlg=null;render(true);
+}
+document.addEventListener('submit',e=>{if(e.target&&e.target.id==='obform'){e.preventDefault();obSubmit();}});
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='ob-sl'){S.ob.col=+e.target.value;obPaint();obScrollTo(S.ob.col);}});
+function obAct(a,el){
+  const doc=obDoc(),mode=doc.mode;
+  if(a==='obMode'){if(doc.mode!==el.dataset.v){doc.mode=el.dataset.v;S.ob.sel=null;S.ob.col=0;obSave();render(true);}}
+  else if(a==='obSel'){S.ob.sel=(el.dataset.id&&S.ob.sel!==el.dataset.id)?el.dataset.id:null;render(true);}
+  else if(a==='obCol'){S.ob.col=+el.dataset.c;if(el.dataset.id)S.ob.sel=el.dataset.id;render(true);}
+  else if(a==='obAdd')obDlg({t:'edit',add:true,kind:'zb',it:{id:'o'+Math.random().toString(36).slice(2,9),name:'',total:0,step:0,paid:0,next:'',end:'',src:'',kind:'zb',log:[]}});
+  else if(a==='obEdit'){const it=obItem(el.dataset.id);if(it)obDlg({t:'edit',it:it,kind:it.kind});}
+  else if(a==='obPayX'){const it=obItem(el.dataset.id);if(it)obDlg({t:'pay',it:it});}
+  else if(a==='obPay'){const it=obItem(el.dataset.id);if(it){const a2=Math.min(it.step,Math.max(0,it.total-it.paid));if(a2>0){it.paid=Math.round((it.paid+a2)*100)/100;it.log.push({d:ymd(TODAY),a:a2});obSave();render(true);toast('Zapísané');}}}
+  else if(a==='obImp')obDlg({t:'imp'});
+  else if(a==='obClose'){closeIdlg();S.ob.dlg=null;}
+  else if(a==='obKind'){const d=S.ob.dlg;if(d){d.kind=el.dataset.k;const L=OB_KIND[d.kind];el.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b===el));[['total',L.total],['step',L.step+' (mesačne)'],['paid','Doteraz '+L.paid.toLowerCase()],['next',L.next+' (dátum)']].forEach(x=>{const s=$('ob-l-'+x[0]);if(s)s.textContent=x[1];});}}
+  else if(a==='obDel'){const d=S.ob.dlg;if(d&&confirm('Odstrániť „'+(d.it.name||'položku')+'“?')){doc[mode]=doc[mode].filter(x=>x.id!==d.it.id);if(S.ob.sel===d.it.id)S.ob.sel=null;obSave();closeIdlg();S.ob.dlg=null;render(true);}}
+  else if(a==='obLogDel'){const it=obItem(el.dataset.id),i=+el.dataset.i;if(it&&it.log[i]){it.paid=Math.max(0,Math.round((it.paid-it.log[i].a)*100)/100);it.log.splice(i,1);obSave();render(true);}}
+}
+
+const TABS=[['home','Prehľad','grid'],['bud','Rozpočet','pie'],null,['ana','Analytika','bars'],['plan','Plán','cal'],['ob','Podlžnosti','ob']];
 const $=id=>document.getElementById(id);
 /* ---------- vzhľad: svetlý/tmavý režim a western štýl ---------- */
 function effTheme(){const a=document.documentElement.getAttribute('data-theme');if(a==='light'||a==='dark')return a;if(isRetro())return 'dark';return window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
@@ -1046,7 +1275,7 @@ function toggleStyle(name,btn){
   setTimeout(()=>{leverBusy=false;},1400);
 }
 function renderTabs(){
-  $('tabbar').innerHTML=TABS.map(t=>t?'<button class="tab" data-act="tab" data-t="'+t[0]+'"'+(S.tab===t[0]?' aria-current="page"':'')+'>'+ic(t[2],22)+t[1]+'</button>':'<button class="fab" data-act="add" aria-label="Pridať výdavok alebo príjem">'+ic('plus',26)+'</button>').join('')+'<div class="sidectl">'+lookCtl()+'</div>';
+  $('tabbar').innerHTML=TABS.map(t=>t?'<button class="tab" data-act="tab" data-t="'+t[0]+'"'+(S.tab===t[0]?' aria-current="page"':'')+'>'+ic(t[0]==='ob'?obV(obDoc().mode).icon:t[2],22)+(t[0]==='ob'?obV(obDoc().mode).tab:t[1])+'</button>':'<button class="fab" data-act="add" aria-label="Pridať výdavok alebo príjem">'+ic('plus',26)+'</button>').join('')+'<div class="sidectl">'+lookCtl()+'</div>';
 }
 let confirmDisc=false;
 function copyText(t){
@@ -1054,7 +1283,7 @@ function copyText(t){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,()=>toast('Kopírovanie sa nepodarilo. Označte text ručne.',true));}
   else toast('Kopírovanie nie je dostupné. Označte text ručne.',true);
 }
-const TSLUG={home:'prehlad',bud:'rozpocet',ana:'analytika',plan:'plan'};
+const TSLUG={home:'prehlad',bud:'rozpocet',ana:'analytika',plan:'plan',ob:'podlznosti'};
 const GSLUG={des:'desiatky',byv:'byvanie',kon:'konzum',pra:'pravidelne',odk:'odkladanie',dlh:'dlhy',mim:'mimoriadne'};
 let hashInit=false;
 function hashOf(){let h=TSLUG[S.tab]||'prehlad';if(S.tab==='bud'&&GSLUG[S.grp])h+='/'+GSLUG[S.grp];if(S.tab==='ana'&&S.anaTab==='rep')h+='/report';if(S.tab==='plan'&&PSLUG[S.ptab]&&S.ptab!=='mes')h+='/'+PSLUG[S.ptab];return h;}
@@ -1078,7 +1307,7 @@ window.addEventListener('hashchange',onHash);
 window.addEventListener('popstate',onHash);
 function render(keepScroll){
   const sc=$('screen'),st=sc.scrollTop;
-  sc.innerHTML='<div class="cols">'+({home:viewHome,bud:viewBudgets,ana:viewAnalytics,plan:viewPlan})[S.tab]()+'</div>';
+  sc.innerHTML='<div class="cols">'+({home:viewHome,bud:viewBudgets,ana:viewAnalytics,plan:viewPlan,ob:viewOb})[S.tab]()+'</div>';
   sc.scrollTop=keepScroll?st:0;
   hideTip();renderTabs();
   if(S.loaded)syncHash();
@@ -1165,6 +1394,7 @@ document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');if(!el)return;
   const a=el.dataset.act;
   if(a==='tab'){S.tab=el.dataset.t;S.confirm=false;render();}
+  else if(a.slice(0,2)==='ob')obAct(a,el);
   else if(a==='prev')stepVis(-1);
   else if(a==='next')stepVis(1);
   else if(a==='pick'){S.month=+el.dataset.m;render(true);}
@@ -1372,6 +1602,7 @@ async function boot(){
   try{
     const r=await loadAll(false,true);
     if(r==='gate')return gateView();
+    try{await loadOb();}catch(e){console.error(e);}
     hideGate();S.tab='home';applyHash();render();
   }catch(e){
     console.error(e);
@@ -1382,7 +1613,7 @@ async function boot(){
 }
 async function poll(){
   if(document.hidden||!S.loaded||S.busy>0||S.itemOpen||!$('sheet').hidden||!$('editor').hidden||S.idlg)return;
-  try{const r=await loadAll();if(r==='ok')render(true);}catch(e){console.error(e);}
+  try{const r=await loadAll();let ch=false;try{ch=await loadOb();}catch(e){}if(S.ob.dirty)obFlush();if(r==='ok'||ch)render(true);}catch(e){console.error(e);}
 }
 
 // potiahnutie obrazovky nadol = obnovenie údajov (obsah ide za prstom s odporom, vráti sa pružne)
@@ -1412,7 +1643,7 @@ async function poll(){
     busy=true;ind.classList.remove('ready');ind.classList.add('spin');
     sc.classList.add('ptr-back');setD(HOLD);
     const t0=Date.now();
-    let ok=true;try{const r=await loadAll(false,true);if(r!=='gate')render(true);}catch(e){console.error(e);ok=false;}
+    let ok=true;try{const r=await loadAll(false,true);try{await loadOb();}catch(e){}if(r!=='gate')render(true);}catch(e){console.error(e);ok=false;}
     const w=450-(Date.now()-t0);if(w>0)await new Promise(r=>setTimeout(r,w));
     ind.classList.remove('spin','pull');spring();busy=false;
     toast(ok?'Aktualizované':'Nepodarilo sa obnoviť. Skontrolujte internet.',!ok);

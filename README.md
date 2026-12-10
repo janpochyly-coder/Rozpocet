@@ -50,3 +50,4 @@ Databázu zálohujte v administrácii hostingu (export z phpMyAdmin) alebo nasta
 
 - Neposiela e-mailový report. Report je v Analytike.
 - Zápis bez internetu sa neukladá na neskôr.
+- Karta **Podlžnosti** je interaktívna časová mapa splátok (import z Excelu vložením buniek, zápis splátok, posuvník „Cez čas“). Tlačidlom **Sejba** sa prepne na zbieranie, požičiavanie a obdarovávanie.

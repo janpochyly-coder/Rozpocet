@@ -52,6 +52,11 @@ function ensure_pair(PDO $pdo): void {
     $sfx = is_mysql() ? ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4' : '';
     $pdo->exec("CREATE TABLE IF NOT EXISTS pair_codes (code_hash CHAR(64) PRIMARY KEY, household_id CHAR(36) NOT NULL, expires_at BIGINT NOT NULL, FOREIGN KEY (household_id) REFERENCES households(id) ON DELETE CASCADE)$sfx");
 }
+function ensure_oblig(PDO $pdo): void {
+    try { $pdo->query('SELECT 1 FROM oblig LIMIT 1'); return; } catch (Throwable $e) { /* vytvoríme */ }
+    $sfx = is_mysql() ? ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4' : '';
+    $pdo->exec("CREATE TABLE IF NOT EXISTS oblig (household_id CHAR(36) PRIMARY KEY, doc MEDIUMTEXT NOT NULL, ts BIGINT NOT NULL, FOREIGN KEY (household_id) REFERENCES households(id) ON DELETE CASCADE)$sfx");
+}
 function ensure_item_defs(PDO $pdo): void {
     try { $pdo->query('SELECT 1 FROM item_defs LIMIT 1'); return; } catch (Throwable $e) { /* vytvoríme */ }
     $sfx = is_mysql() ? ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4' : '';
@@ -60,7 +65,7 @@ function ensure_item_defs(PDO $pdo): void {
 
 function ensure_schema(PDO $pdo): void {
     // Rýchla kontrola, či tabuľky už existujú.
-    try { $pdo->query('SELECT 1 FROM households LIMIT 1'); ensure_item_defs($pdo); ensure_pair($pdo); return; } catch (Throwable $e) { /* vytvoríme */ }
+    try { $pdo->query('SELECT 1 FROM households LIMIT 1'); ensure_item_defs($pdo); ensure_pair($pdo); ensure_oblig($pdo); return; } catch (Throwable $e) { /* vytvoríme */ }
     $sfx = is_mysql() ? ' ENGINE=InnoDB DEFAULT CHARSET=utf8mb4' : '';
     $stmts = [
         "CREATE TABLE IF NOT EXISTS households (id CHAR(36) PRIMARY KEY, access_code VARCHAR(64) NOT NULL UNIQUE, created_at DATETIME DEFAULT CURRENT_TIMESTAMP)$sfx",
@@ -76,6 +81,7 @@ function ensure_schema(PDO $pdo): void {
     foreach ($stmts as $s) { $pdo->exec($s); }
     ensure_item_defs($pdo);
     ensure_pair($pdo);
+    ensure_oblig($pdo);
     foreach (['CREATE INDEX idx_tx_hh ON transactions (household_id, dt)',
               'CREATE INDEX idx_inc_hh ON incomes (household_id, dt)',
               'CREATE INDEX idx_throttle ON throttle (ip, bucket, ts)'] as $ix) {

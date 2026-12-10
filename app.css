@@ -160,7 +160,7 @@ td.bad{color:var(--bad);font-weight:600}td.ok{color:var(--ok);font-weight:600}
 .switch[aria-checked="true"]::after{transform:translateX(18px)}
 
 /* tab bar */
-.tabbar{display:grid;grid-template-columns:1fr 1fr 64px 1fr 1fr;align-items:center;background:var(--surface);border-top:1px solid var(--line);padding:6px 6px 8px}
+.tabbar{display:grid;grid-template-columns:1fr 1fr 64px 1fr 1fr 1fr;align-items:center;background:var(--surface);border-top:1px solid var(--line);padding:6px 6px 8px}
 .tab{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:transparent;padding:6px 2px;font-size:11.5px;font-weight:600;color:var(--muted);border-radius:10px}
 .tab[aria-current="page"]{color:var(--ink)}
 .tab[aria-current="page"] svg{stroke-width:2.3}
@@ -1350,3 +1350,68 @@ html:root[data-style="western"]:not([data-theme="light"]):not(.z) .phone{backgro
 .tchk{top:7px;right:7px;width:22px;height:22px;border-radius:6px}
 .tilew .tile-n b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tilew .tile-n small{font-size:12px}
+
+/* ---------- Podlžnosti / Sejba: časová mapa ---------- */
+.ob{display:flex;flex-direction:column;gap:16px}
+.ob.sej{--obacc:#2F8F6B}.ob.dlh{--obacc:var(--bar)}
+.obs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.obs>div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.obs span{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.obs b{font-family:var(--f-display);font-size:20px;line-height:1.1}
+.obmap{padding:14px 0 12px;overflow:hidden}
+.obmap-h{padding:0 14px 10px;display:flex;flex-direction:column;gap:8px}
+.obmap-h p{margin:0}
+.obsl{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.obsl input{flex:1;min-width:0;accent-color:var(--obacc)}
+.tl-sc{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.tl{position:relative}
+.tl-r{display:flex;align-items:stretch;height:36px}
+.tl-r.tl-h{height:30px}
+.tl-r.tl-sr{height:54px}
+.tl-r.tl-t{height:32px;border-top:1px solid var(--line);margin-top:4px}
+.tl-n{position:sticky;left:0;z-index:2;flex:0 0 124px;width:124px;display:flex;align-items:center;gap:7px;padding:0 8px 0 14px;background:var(--surface);border:0;border-right:1px solid var(--line);text-align:left;font-size:13px;font-weight:600;color:var(--ink);overflow:hidden;cursor:pointer}
+.tl-n>span{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+.tl-n>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tl-n small{font-size:11px;font-weight:500;color:var(--muted)}
+.tl-n i{flex:0 0 9px;height:9px;border-radius:50%;background:var(--c)}
+.tl-sn{cursor:default;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.tl-h .tl-n{cursor:default}
+.tl-c{flex:0 0 46px;width:46px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;font-size:11px;font-weight:600;color:var(--ink-2);padding:0;position:relative}
+.tl-c.h{font-size:11.5px;color:var(--muted);border-bottom:1px solid var(--line)}
+.tl-c.h.now{color:var(--obacc);font-weight:800}
+.tl-c.ny{border-left:1px solid var(--line)}
+.tl-c.sel{background:color-mix(in srgb,var(--obacc) 12%,transparent)}
+.tl-c.h.sel{color:var(--ink);font-weight:800}
+.tl-c.p{margin:5px 0;height:26px;background:var(--c);color:#fff;border-radius:3px;outline:0;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.tl-c.p.j{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:0}
+.tl-c.p:not(.j){border-top-left-radius:8px;border-bottom-left-radius:8px}
+.tl-c.p.last{border-top-right-radius:8px;border-bottom-right-radius:8px;font-weight:800}
+.tl-c.p+.tl-c.p{border-left:1px solid rgba(255,255,255,.28)}
+.tl-c.p.sel{filter:brightness(1.12);box-shadow:0 0 0 2px var(--ink)}
+.tl-c.tg::after{content:'';position:absolute;top:3px;bottom:3px;right:0;border-right:2px dashed var(--ink-2)}
+.tl-r.on .tl-n{background:color-mix(in srgb,var(--c) 14%,var(--surface))}
+.tl-r.done .tl-c.p,.tl-r.done .tl-n{opacity:.55}
+.tl-t .tl-c{font-size:10.5px;color:var(--muted)}
+.tl-t .tl-n{background:var(--surface)}
+.tl-spw{flex:0 0 auto;height:54px;padding:6px 0}
+.tl-sp{width:100%;height:100%;display:block;overflow:visible}
+.tl-sp .a{fill:color-mix(in srgb,var(--obacc) 18%,transparent)}
+.tl-sp .l{fill:none;stroke:var(--obacc);stroke-width:2}
+.tl-sp .mk{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 3}
+.obd{display:flex;flex-direction:column;gap:10px}
+.obd-h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.obd-h h3{margin:0;font-family:var(--f-display);font-size:18px;display:flex;align-items:center;gap:8px;min-width:0}
+.obd-h h3 i{flex:0 0 11px;height:11px;border-radius:50%;background:var(--c)}
+.obk{font-family:var(--f-body);font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--obacc);border:1px solid currentColor;border-radius:999px;padding:1px 8px}
+.obd .track .fill{background:var(--c)}
+.obd-s{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0;font-size:14px;color:var(--ink-2)}
+.obd .btns,.obact{display:flex;gap:8px;flex-wrap:wrap}
+.obd .btn.sm,.obact .btn.sm{padding:9px 14px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
+.oblog{list-style:none;margin:0;padding:8px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px;font-size:13.5px}
+.oblog li{display:flex;align-items:center;gap:10px;color:var(--ink-2)}
+.oblog li b{margin-left:auto;color:var(--ink)}
+.oblog .lx{border:0;background:transparent;color:var(--muted);width:26px;height:26px;display:grid;place-items:center;border-radius:8px}
+.obta{font:inherit;font-size:14px;width:100%;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;resize:vertical}
+.obseg{margin:0}
+@media (min-width:1000px){.cols>.ob{column-span:all;max-width:1100px}}
+@media (max-width:480px){.tab{font-size:10.5px}.obs b{font-size:17px}.obs>div{padding:10px 10px 8px}}

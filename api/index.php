@@ -116,6 +116,25 @@ $FN['redeem_pair_code'] = function (array $a) {
     q('DELETE FROM pair_codes WHERE code_hash = ?', [hash('sha256', $raw)]); // jednorazový
     return scalar('SELECT access_code FROM households WHERE id = ?', [$row['household_id']]);
 };
+// Podlžnosti / Sejba: jeden JSON dokument na domácnosť (zoznamy, splátky, režim karty).
+$FN['get_oblig'] = function (array $a) {
+    $hid = need_hh($a['p_code'] ?? '');
+    $r = one('SELECT doc, ts FROM oblig WHERE household_id = ?', [$hid]);
+    return $r ? ['doc' => $r['doc'], 'ts' => (int)$r['ts']] : ['doc' => null, 'ts' => 0];
+};
+$FN['set_oblig'] = function (array $a) {
+    $hid = need_hh($a['p_code'] ?? '');
+    throttle('oblset', 300, 3600);
+    note_attempt('oblset');
+    $doc = $a['p_doc'] ?? null;
+    if (!is_string($doc) || strlen($doc) > 400000 || !is_array(json_decode($doc, true))) { fail(400, 'invalid doc'); }
+    $ts = (int)round(microtime(true) * 1000);
+    $st = q('UPDATE oblig SET doc = ?, ts = ? WHERE household_id = ?', [$doc, $ts, $hid]);
+    if ($st->rowCount() === 0) {
+        if (!scalar('SELECT 1 FROM oblig WHERE household_id = ?', [$hid])) { q('INSERT INTO oblig (household_id, doc, ts) VALUES (?,?,?)', [$hid, $doc, $ts]); }
+    }
+    return ['ts' => $ts];
+};
 $FN['get_state'] = function (array $a) {
     $hid = need_hh($a['p_code'] ?? '');
     $months = array_map(fn($m) => ['id' => $m['id'], 'y' => (int)$m['y'], 'mo' => (int)$m['mo'], 'status' => $m['status'], 'seq' => (int)$m['seq'], 'inc_j' => f($m['inc_j']), 'inc_i' => f($m['inc_i'])],
