@@ -49,6 +49,7 @@ const I={
  grid:'<path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z"/>',
  pie:'<path d="M21.2 15.9A10 10 0 1 1 8 2.8"/><path d="M22 12A10 10 0 0 0 12 2v10z"/>',
  bars:'<path d="M12 20V10M18 20V4M6 20v-4"/>',
+ pen:'<path d="M4 20h4L19 9l-4-4L4 16zM13.500 6.500l4 4"/>',
  ob:'<path d="M3 6h9M7 12h14M3 18h11"/><circle cx="15" cy="6" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="17" cy="18" r="1.6"/>',
  sej:'<path d="M8 3h8M9 3v3h6V3M6.500 6h11l1 15h-13z"/><path d="M12 10v7M9.500 12.500h5"/>',
  cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
@@ -1068,14 +1069,17 @@ function obArenaInit(){
         if(!best||gap>best.g)best={x:x,y:y,g:gap};if(gap>6)break;
       }
       const a=Math.random()*6.283,sp=40+Math.random()*60;
-      b=P[id]={x:best.x,y:best.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp};
+      b=P[id]={id:id,x:best.x,y:best.y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp};
     }
     b.r=r;b.el=el;b.x=Math.min(Math.max(b.x,r),W-r);b.y=Math.min(Math.max(b.y,r),H-r-30);placed.push(b);
     el.style.width=d+'px';el.style.height=d+'px';el.style.transform='translate('+(b.x-r)+'px,'+(b.y-r)+'px)';
   });
   S.ob.aw=W;S.ob.ah=H;
   ar.onpointerdown=e=>{
-    const el=e.target.closest('.bub');if(!el)return;const b=P[el.dataset.id];if(!b)return;
+    if(e.target.closest('#obpop'))return;
+    const el=e.target.closest('.bub');
+    if(!el){if(S.ob.sel)obPopToggle(null);return;}
+    const b=P[el.dataset.id];if(!b)return;
     const rc=ar.getBoundingClientRect();
     obDrag={id:el.dataset.id,b:b,ox:e.clientX-rc.left-b.x,oy:e.clientY-rc.top-b.y,sx:e.clientX,sy:e.clientY,t0:performance.now(),moved:false,pt:performance.now()};
     b.drag=true;b.vx=b.vy=0;try{ar.setPointerCapture(e.pointerId);}catch(x){}
@@ -1086,17 +1090,52 @@ function obArenaInit(){
     if(Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>6)d.moved=true;
     const nx=Math.min(Math.max(e.clientX-rc.left-d.ox,b.r),S.ob.aw-b.r),ny=Math.min(Math.max(e.clientY-rc.top-d.oy,b.r),S.ob.ah-b.r-30),now=performance.now(),dt=Math.max(.008,(now-d.pt)/1000);
     b.vx=b.vx*.5+((nx-b.x)/dt)*.5;b.vy=b.vy*.5+((ny-b.y)/dt)*.5;b.x=nx;b.y=ny;d.pt=now;
-    b.el.style.transform='translate('+(b.x-b.r)+'px,'+(b.y-b.r)+'px)';
+    b.el.style.transform='translate('+(b.x-b.r)+'px,'+(b.y-b.r)+'px)';obPopPos();
   };
   const up=()=>{
     const d=obDrag;if(!d)return;obDrag=null;d.b.drag=false;
     if(performance.now()-d.pt>90){d.b.vx=0;d.b.vy=0;}
     const sp=Math.hypot(d.b.vx,d.b.vy);if(sp>900){d.b.vx*=900/sp;d.b.vy*=900/sp;}
-    if(!d.moved&&performance.now()-d.t0<500)obAct('obSel',{dataset:{id:d.id}});
+    if(!d.moved&&performance.now()-d.t0<500)obPopToggle(d.id);
   };
   ar.onpointerup=up;ar.onpointercancel=up;
-  ar.onkeydown=e=>{const bt=e.target.closest&&e.target.closest('.bub');if(bt&&(e.key==='Enter'||e.key===' ')){e.preventDefault();obAct('obSel',{dataset:{id:bt.dataset.id}});}};
+  ar.onkeydown=e=>{const bt=e.target.closest&&e.target.closest('.bub');if(bt&&(e.key==='Enter'||e.key===' ')){e.preventDefault();obPopToggle(bt.dataset.id);}};
+  obPopShow();
   if(!obRaf){obLast=performance.now();obRaf=requestAnimationFrame(obLoop);}
+}
+const obFixed=b=>b.drag||b.id===S.ob.sel;
+function obPopToggle(id){
+  S.ob.sel=(id&&S.ob.sel!==id)?id:null;
+  document.querySelectorAll('#arena .bub').forEach(e=>e.classList.toggle('on',e.dataset.id===S.ob.sel));
+  obPopShow();
+}
+function obPopHtml(r,mode){
+  const it=r.it,L=obL(it,mode),pc=it.total>0?Math.min(100,it.paid/it.total*100):0,end=isYmd(it.end)?parseD(it.end):null,done=r.rem<0.005&&it.total>0;
+  const row=(a,b)=>'<div><span>'+a+'</span><b class="num">'+b+'</b></div>';
+  return '<div class="pop-h"><h4>'+esc(it.name||'bez názvu')+(mode==='sej'?'<em>'+L.n+'</em>':'')+'</h4><button type="button" class="pop-ib" data-act="obEdit" data-id="'+esc(it.id)+'" aria-label="Upraviť" title="Upraviť">'+ic('pen',16)+'</button><button type="button" class="pop-ib" data-act="obSel" data-id="" aria-label="Zavrieť">'+ic('x',16)+'</button></div>'+
+   '<div class="pop-big num">'+(done?'✓ hotovo':eur(r.rem))+'</div><div class="track"><div class="fill" style="width:'+pc+'%;background:'+(done?'#3F9D5F':'#D0645A')+'"></div></div>'+
+   '<div class="pop-r">'+row(L.paid,eur(it.paid)+' z '+eur(it.total))+(it.step>0?row(L.step,eur(it.step)+' / mes.'):'')+(r.sc.length?row(L.next,dmy(r.sc[0].d)):'')+(r.last?row('Hotovo do',mlab(r.last)):'')+(end?row('Termín',dmy(end)+(r.last&&r.last>end?' ⚠':'')):'')+(it.src?row('Zdroj',esc(it.src)):'')+'</div>'+
+   (done||!(it.step>0)?'':'<button type="button" class="btn sm pop-pay" data-act="obPay" data-id="'+esc(it.id)+'">'+L.pay+' '+eur(Math.min(it.step,r.rem))+'</button>');
+}
+function obPopShow(){
+  const ar=$('arena');if(!ar)return;
+  let pop=$('obpop');
+  const id=S.ob.sel,M=id?obModel():null,r=M?M.rows.find(x=>x.it.id===id):null;
+  if(!r||!(S.ob.phys||{})[id]){if(pop)pop.remove();return;}
+  if(!pop){pop=document.createElement('div');pop.id='obpop';pop.className='obpop';ar.appendChild(pop);}
+  pop.style.setProperty('--c',r.color);
+  pop.innerHTML=obPopHtml(r,M.mode);obPopPos();
+}
+function obPopPos(){
+  const pop=$('obpop'),ar=$('arena');if(!pop||!ar)return;
+  const b=(S.ob.phys||{})[S.ob.sel];if(!b)return;
+  const W=ar.clientWidth,H=ar.clientHeight,w=Math.min(232,W-12),h=pop.offsetHeight;
+  let x,y;
+  if(b.x+b.r+8+w<=W-4){x=b.x+b.r+8;y=b.y-h/2;}
+  else if(b.x-b.r-8-w>=4){x=b.x-b.r-8-w;y=b.y-h/2;}
+  else{x=b.x-w/2;y=b.y+b.r+34;if(y+h>H-4)y=b.y-b.r-h-6;}
+  x=Math.max(6,Math.min(W-w-6,x));y=Math.max(6,Math.min(H-h-6,y));
+  pop.style.width=w+'px';pop.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
 }
 function obLoop(t){
   const ar=$('arena');if(!ar||S.tab!=='ob'){obRaf=0;return;}
@@ -1104,7 +1143,7 @@ function obLoop(t){
   const W=ar.clientWidth,H=ar.clientHeight,P=S.ob.phys||{},bs=[];S.ob.aw=W;S.ob.ah=H;
   Object.keys(P).forEach(id=>{const b=P[id];if(b.el&&b.el.isConnected)bs.push(b);});
   bs.forEach(b=>{
-    if(b.drag)return;
+    if(obFixed(b))return;
     b.x+=b.vx*dt;b.y+=b.vy*dt;
     if(!OB_RM){b.vx+=(Math.random()-.5)*60*dt;b.vy+=(Math.random()-.5)*60*dt;}
     const damp=Math.exp(-.35*dt);b.vx*=damp;b.vy*=damp;
@@ -1121,13 +1160,14 @@ function obLoop(t){
     const a=bs[i],c=bs[j],dx=c.x-a.x,dy=c.y-a.y,min=a.r+c.r+2;
     if(dx*dx+dy*dy>=min*min)continue;
     const d=Math.sqrt(dx*dx+dy*dy)||.01,nx=dx/d,ny=dy/d,ov=min-d;
-    const ma=a.drag?1e9:a.r*a.r,mc=c.drag?1e9:c.r*c.r,it=1/ma+1/mc;
-    if(!a.drag){a.x-=nx*ov*(1/ma)/it;a.y-=ny*ov*(1/ma)/it;}
-    if(!c.drag){c.x+=nx*ov*(1/mc)/it;c.y+=ny*ov*(1/mc)/it;}
+    const fa=obFixed(a),fc=obFixed(c),ma=fa?1e9:a.r*a.r,mc=fc?1e9:c.r*c.r,it=1/ma+1/mc;
+    if(!fa){a.x-=nx*ov*(1/ma)/it;a.y-=ny*ov*(1/ma)/it;}
+    if(!fc){c.x+=nx*ov*(1/mc)/it;c.y+=ny*ov*(1/mc)/it;}
     const vn=(c.vx-a.vx)*nx+(c.vy-a.vy)*ny;
-    if(vn<0){const j2=-(1+.88)*vn/it;if(!a.drag){a.vx-=j2*nx/ma;a.vy-=j2*ny/ma;}if(!c.drag){c.vx+=j2*nx/mc;c.vy+=j2*ny/mc;}}
+    if(vn<0){const j2=-(1+.88)*vn/it;if(!fa){a.vx-=j2*nx/ma;a.vy-=j2*ny/ma;}if(!fc){c.vx+=j2*nx/mc;c.vy+=j2*ny/mc;}}
   }
   bs.forEach(b=>{b.el.style.transform='translate('+(b.x-b.r).toFixed(1)+'px,'+(b.y-b.r).toFixed(1)+'px)';});
+  obPopPos();
   obRaf=requestAnimationFrame(obLoop);
 }
 function viewOb(){
@@ -1143,7 +1183,7 @@ function viewOb(){
   const stats='<div class="obs"><div><span>'+V.rem+'</span><b class="num">'+eur(M.tot)+'</b></div><div><span>'+V.mon+'</span><b class="num">'+eur(mon)+'</b></div><div><span>'+(M.tot<0.005?V.fin:'Hotovo do')+'</span><b>'+(M.tot<0.005?'✓':(fin?mlab(fin):'—'))+'</b></div></div>';
   const vw='<div class="seg full obseg" role="group" aria-label="Zobrazenie"><button type="button" data-act="obView" data-v="obj" aria-pressed="'+(S.ob.view==='obj')+'">Bubliny</button><button type="button" data-act="obView" data-v="map" aria-pressed="'+(S.ob.view==='map')+'">Časová mapa</button></div>';
   const sl=S.ob.view==='obj'?obObjects(M)+(M.cut?'':'')+'<div class="card obmap obmini"><div class="obmap-h"><label class="obsl" for="ob-sl"><span>Cez čas</span><input id="ob-sl" type="range" min="0" max="'+(M.N-1)+'" step="1" value="'+Math.min(S.ob.col,M.N-1)+'"></label><p class="small" id="ob-info">'+obInfo(M)+'</p></div></div>':'<div class="card obmap"><div class="obmap-h"><label class="obsl" for="ob-sl"><span>Cez čas</span><input id="ob-sl" type="range" min="0" max="'+(M.N-1)+'" step="1" value="'+Math.min(S.ob.col,M.N-1)+'"></label><p class="small" id="ob-info">'+obInfo(M)+'</p></div>'+obTimeline(M)+(M.cut?'<p class="small" style="margin:8px 0 0">Mapa ukazuje najbližších 6 rokov.</p>':'')+'</div>';
-  return '<div class="ob '+mode+'">'+hd+seg+stats+vw+sl+obDetail(M)+acts+'</div>';
+  return '<div class="ob '+mode+'">'+hd+seg+stats+vw+sl+(S.ob.view==='map'?obDetail(M):'')+acts+'</div>';
 }
 function obPaint(){
   const M=obModel(),k=Math.min(Math.max(S.ob.col,0),M.N-1);S.ob.col=k;
