@@ -1459,3 +1459,11 @@ html:root[data-style="western"]:not([data-theme="light"]):not(.z) .phone{backgro
 .pop-r>div{display:flex;justify-content:space-between;gap:8px;color:var(--ink-2)}
 .pop-r b{color:var(--ink);text-align:right}
 .pop-pay{width:100%;padding:9px 10px;font-size:13px;margin-top:2px}
+
+/* dialógová bublina so šípkou smerom k bubline */
+.obpop::before{content:'';position:absolute;width:14px;height:14px;background:var(--surface);border:1.5px solid var(--c);transform:rotate(45deg)}
+.obpop[data-side=r]::before{left:-8px;top:calc(var(--ty) - 7px);border-right:0;border-top:0}
+.obpop[data-side=l]::before{right:-8px;top:calc(var(--ty) - 7px);border-left:0;border-bottom:0}
+.obpop[data-side=b]::before{top:-8px;left:calc(var(--tx) - 7px);border-right:0;border-bottom:0}
+.obpop[data-side=t]::before{bottom:-8px;left:calc(var(--tx) - 7px);border-left:0;border-top:0}
+.obpop{overflow:visible}

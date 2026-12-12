@@ -1130,11 +1130,13 @@ function obPopPos(){
   const pop=$('obpop'),ar=$('arena');if(!pop||!ar)return;
   const b=(S.ob.phys||{})[S.ob.sel];if(!b)return;
   const W=ar.clientWidth,H=ar.clientHeight,w=Math.min(232,W-12),h=pop.offsetHeight;
-  let x,y;
-  if(b.x+b.r+8+w<=W-4){x=b.x+b.r+8;y=b.y-h/2;}
-  else if(b.x-b.r-8-w>=4){x=b.x-b.r-8-w;y=b.y-h/2;}
-  else{x=b.x-w/2;y=b.y+b.r+34;if(y+h>H-4)y=b.y-b.r-h-6;}
+  let x,y,side;
+  if(b.x+b.r+14+w<=W-4){x=b.x+b.r+14;y=b.y-h/2;side='r';}
+  else if(b.x-b.r-14-w>=4){x=b.x-b.r-14-w;y=b.y-h/2;side='l';}
+  else{x=b.x-w/2;y=b.y+b.r+44;side='b';if(y+h>H-4){y=b.y-b.r-h-14;side='t';}}
   x=Math.max(6,Math.min(W-w-6,x));y=Math.max(6,Math.min(H-h-6,y));
+  const tx=Math.max(16,Math.min(w-16,b.x-x)),ty=Math.max(16,Math.min(h-16,b.y-y));
+  pop.dataset.side=side;pop.style.setProperty('--tx',tx.toFixed(1)+'px');pop.style.setProperty('--ty',ty.toFixed(1)+'px');
   pop.style.width=w+'px';pop.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
 }
 function obLoop(t){
