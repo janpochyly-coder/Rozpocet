@@ -1046,7 +1046,7 @@ function obObjects(M){
   return '<div class="arena" id="arena" role="group" aria-label="Bubliny podlžností"><span class="arena-h" id="arena-h">Chyť bublinu a hoď ňou. Ťuk = detail.</span>'+M.rows.map((r,i)=>{
     const it=r.it,L=obL(it,M.mode),done=r.rem<0.005&&it.total>0,pc=it.total>0?Math.min(100,it.paid/it.total*100):0;
     const k=Math.max(.4,Math.sqrt(it.total/1000)),f=done?.5:Math.max(.3,Math.sqrt(r.rem/Math.max(it.total,1)));
-    return '<button type="button" class="bub'+(S.ob.sel===it.id?' on':'')+(done?' done':'')+'" data-id="'+esc(it.id)+'" data-k="'+k.toFixed(3)+'" style="--c:#D0645A;--p:'+pc.toFixed(0)+'%;--f:'+f.toFixed(3)+'" aria-label="'+esc(it.name)+': '+(done?'hotovo':eur(r.rem))+'">'+
+    return '<button type="button" class="bub'+(S.ob.sel===it.id?' on':'')+(done?' done':'')+'" data-id="'+esc(it.id)+'" data-k="'+k.toFixed(3)+'" data-f="'+f.toFixed(3)+'" style="--c:#D0645A;--p:'+pc.toFixed(0)+'%;--f:'+f.toFixed(3)+'" aria-label="'+esc(it.name)+': '+(done?'hotovo':eur(r.rem))+'">'+
      '<span class="bub-w"><span class="bub-g"></span><span class="bub-o"><span class="bub-i">'+(done?'✓':Math.round(pc)+'&nbsp;%')+'</span></span></span>'+
      '<span class="bub-n">'+esc(it.name||'bez názvu')+'</span><span class="bub-a num">'+(done?'hotovo':eur(r.rem))+'</span></button>';
   }).join('')+'</div>';
@@ -1059,7 +1059,7 @@ function obArenaInit(){
   const W=ar.clientWidth,H=ar.clientHeight,U=W<700?62:90,P=S.ob.phys||(S.ob.phys={});
   const els=[].slice.call(ar.querySelectorAll('.bub')).sort((a,b)=>b.dataset.k-a.dataset.k),placed=[];
   els.forEach(el=>{
-    const id=el.dataset.id,d=Math.min(U*(+el.dataset.k),W*.6),r=d/2;
+    const id=el.dataset.id,d=Math.max(26,Math.min(U*(+el.dataset.k),W*.6)*(+el.dataset.f||1)),r=d/2;
     let b=P[id];
     if(!b){
       let best=null;

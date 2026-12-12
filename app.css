@@ -1467,3 +1467,8 @@ html:root[data-style="western"]:not([data-theme="light"]):not(.z) .phone{backgro
 .obpop[data-side=b]::before{top:-8px;left:calc(var(--tx) - 7px);border-right:0;border-bottom:0}
 .obpop[data-side=t]::before{bottom:-8px;left:calc(var(--tx) - 7px);border-left:0;border-top:0}
 .obpop{overflow:visible}
+
+/* bez obrysu pôvodnej veľkosti: bublina je presne taká veľká, aká je */
+.arena .bub-w{border:0;border-radius:50%}
+.arena .bub-o{width:100%}
+.arena .bub.on .bub-w{box-shadow:0 0 0 2.5px var(--surface),0 0 0 4.5px var(--ink)}
