@@ -1417,8 +1417,8 @@ html:root[data-style="western"]:not([data-theme="light"]):not(.z) .phone{backgro
 @media (max-width:480px){.tab{font-size:10.5px}.obs b{font-size:17px}.obs>div{padding:10px 10px 8px}}
 
 /* bubliny podlžností */
-.bubs{--mx:150px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:10px 6px;padding:14px 4px 6px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--obacc) 10%,transparent),transparent 70%),var(--surface);border:1px solid var(--line);border-radius:18px}
-@media (min-width:700px){.bubs{--mx:210px;gap:14px 10px}}
+.bubs{--mx:76px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:10px 6px;padding:14px 4px 6px;background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--obacc) 10%,transparent),transparent 70%),var(--surface);border:1px solid var(--line);border-radius:18px}
+@media (min-width:700px){.bubs{--mx:104px;gap:14px 10px}}
 .bub{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;padding:4px;width:calc(var(--mx)*var(--k) + 8px);max-width:100%;min-width:0;text-align:center}
 .bub-w{position:relative;display:block;width:calc(var(--mx)*var(--k));max-width:100%;aspect-ratio:1;border-radius:50%;border:1.5px dashed color-mix(in srgb,var(--c) 55%,transparent);animation:bubf 5s ease-in-out infinite;animation-delay:var(--d)}
 .bub-g{position:absolute;inset:0;border-radius:50%}

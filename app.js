@@ -1045,7 +1045,7 @@ function obObjects(M){
   const mx=Math.max.apply(null,M.rows.map(r=>r.it.total).concat([1]));
   return '<div class="bubs">'+M.rows.map((r,i)=>{
     const it=r.it,L=obL(it,M.mode),done=r.rem<0.005&&it.total>0,pc=it.total>0?Math.min(100,it.paid/it.total*100):0;
-    const k=Math.max(.42,Math.sqrt(it.total/mx)),f=done?.5:Math.max(.3,Math.sqrt(r.rem/Math.max(it.total,1)));
+    const k=Math.max(.4,Math.sqrt(it.total/1000)),f=done?.5:Math.max(.3,Math.sqrt(r.rem/Math.max(it.total,1)));
     return '<button type="button" class="bub'+(S.ob.sel===it.id?' on':'')+(done?' done':'')+'" data-act="obSel" data-id="'+esc(it.id)+'" style="--c:#D0645A;--p:'+pc.toFixed(0)+'%;--k:'+k.toFixed(3)+';--f:'+f.toFixed(3)+';--d:'+((i%5)*-1.1)+'s" aria-label="'+esc(it.name)+': '+(done?'hotovo':eur(r.rem))+'">'+
      '<span class="bub-w"><span class="bub-g"></span><span class="bub-o"><span class="bub-i">'+(done?'✓':Math.round(pc)+'&nbsp;%')+'</span></span></span>'+
      '<span class="bub-n">'+esc(it.name||'bez názvu')+'</span><span class="bub-a num">'+(done?'hotovo':eur(r.rem))+'</span></button>';
